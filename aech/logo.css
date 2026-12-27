@@ -1,0 +1,13 @@
+/* Aech's mark in place of Jellyfin's. aech.js also loads this on the splash and login pages. */
+img[src*="icon-transparent"] {
+    content: url("logo.svg");
+}
+
+.splashLogo,
+.pageTitleWithDefaultLogo {
+    background-image: url("logo.svg") !important;
+}
+
+.pageTitleWithDefaultLogo {
+    width: 2em;
+}

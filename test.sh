@@ -20,7 +20,7 @@ broken() { # file, sed script: a changed file must be refused and left alone
 }
 
 broken config.json 's/"themes"/"skins"/'
-broken index.html 's#</body>##'
+broken index.html 's#</head>##'
 
 ./install.sh "$name" >/dev/null
 once=$(state)

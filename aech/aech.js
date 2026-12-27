@@ -1,5 +1,5 @@
-// Adds what CSS cannot: wide artwork on the focused home poster, and Top 10 rows.
-// Does nothing unless the Aech theme is active.
+// Adds what CSS cannot: wide artwork on the focused home poster, Top 10 rows, and glass that bends light.
+// Does nothing for people who use another theme.
 (() => {
     const root = document.documentElement;
     const active = () => root.dataset.theme === 'aech';
@@ -120,7 +120,33 @@
         section.append(title, shell.firstChild);
     }
 
+    /* Glass. Only Chromium can run a displacement filter on what is behind an element; others keep the blur. */
+    const ramp = (id, colour, end) => `<linearGradient id="${id}" ${end}><stop stop-color="rgb(${colour(255)})"/><stop offset=".2" stop-color="rgb(${colour(128)})"/><stop offset=".8" stop-color="rgb(${colour(128)})"/><stop offset="1" stop-color="rgb(${colour(0)})"/></linearGradient>`;
+    const map = `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">${ramp('x', v => `${v},0,0`, 'x2="1"')}${ramp('y', v => `0,${v},0`, 'x2="0" y2="1"')}<rect width="200" height="200" fill="url(#x)"/><rect width="200" height="200" fill="url(#y)" style="mix-blend-mode:screen"/></svg>`;
+    const lens = el('div');
+    lens.innerHTML = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="aechLens" primitiveUnits="objectBoundingBox" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feImage href="data:image/svg+xml,${encodeURIComponent(map)}" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale=".3" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`;
+
+    function bend(on) {
+        if (!window.chrome || !document.body || lens.isConnected === on) return;
+        on ? document.body.append(lens) : lens.remove();
+        root.style.setProperty('--aech-lens', on ? 'url("#aechLens")' : null);
+    }
+
+    /* Logo. The splash and login pages come before the theme, so remember who uses it. */
+    const logo = Object.assign(el('link'), { rel: 'stylesheet', href: 'themes/aech/logo.css' });
+    const icon = document.querySelector('link[rel="shortcut icon"]');
+    const jellyfinIcon = icon?.href;
+
+    function brand() {
+        const on = active() || Object.keys(localStorage).some(key => key.endsWith('-appTheme') && localStorage[key] === 'aech');
+        if (logo.isConnected === on) return;
+        on ? document.head.append(logo) : logo.remove();
+        if (icon) icon.href = on ? 'themes/aech/logo.svg' : jellyfinIcon;
+    }
+
     function sync() {
+        brand();
+        bend(active());
         if (!active()) {
             document.querySelectorAll('.aechTop, .aechWide, .aechFacts').forEach(node => node.remove());
             show(null);

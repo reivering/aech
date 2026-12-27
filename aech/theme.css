@@ -1,5 +1,6 @@
 /* Aech for Jellyfin. Builds on the bundled Dark theme, so new Jellyfin screens keep working. */
 @import url("../dark/theme.css");
+@import url("logo.css");
 
 @font-face {
     font-family: Archivo;
@@ -11,10 +12,17 @@
 
 :root {
     /* Change these from Dashboard > Branding > Custom CSS. */
-    --aech-accent: 255 139 43;
+    --aech-accent: 255 255 255;
     --aech-poster: clamp(8.75rem, 15vw, 19rem);
 
     --aech-text: 244 240 232;
+    --aech-tint: rgb(20 20 19 / 0.48);
+    --aech-rim:
+        inset 1px 1px 1px -0.5px rgb(255 255 255 / 0.6),
+        inset -1px -1px 1px -0.5px rgb(255 255 255 / 0.35),
+        inset 0 0 12px rgb(255 255 255 / 0.08);
+    /* aech.js fills this in where the browser can bend light behind an element. */
+    --aech-lens: ;
     --aech-gap: 0.75rem;
     --aech-ease: 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
     --aech-frame: calc((var(--aech-poster) - var(--aech-gap)) * 1.5);
@@ -75,7 +83,7 @@ html,
 /* Header: a pill menu that the page fades under */
 .MuiAppBar-root,
 .skinHeader {
-    background: linear-gradient(#000 25%, rgb(0 0 0 / 0.75) 60%, transparent) !important;
+    background: linear-gradient(rgb(0 0 0 / 0.8), transparent) !important;
     box-shadow: none !important;
 }
 
@@ -98,6 +106,41 @@ html:has(#indexPage:not(.hide) #homeTab.is-active) .MuiStack-root:has(> [href="#
     color: rgb(var(--aech-text));
 }
 
+/* One drop of glass slides between the tabs. */
+@supports (anchor-name: --a) {
+    .MuiStack-root:has(> [href="#/"])::before {
+        content: "";
+        position: absolute;
+        position-anchor: --aech-tab;
+        inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+        border-radius: 99px;
+        background: linear-gradient(rgb(255 255 255 / 0.26), rgb(255 255 255 / 0.1));
+        box-shadow: var(--aech-rim);
+        opacity: 0;
+        transition: inset 420ms cubic-bezier(0.3, 1.35, 0.5, 1), opacity 200ms;
+    }
+
+    .MuiStack-root:has(> [href="#/"]):has(> .MuiButton-textPrimary, > :hover)::before,
+    html:has(#indexPage:not(.hide) #homeTab.is-active) .MuiStack-root:has(> [href="#/"])::before {
+        opacity: 1;
+    }
+
+    .MuiStack-root:has(> [href="#/"]) > .MuiButton-textPrimary,
+    html:has(#indexPage:not(.hide) #homeTab.is-active) .MuiStack-root:has(> [href="#/"]) > [href="#/"] {
+        anchor-name: --aech-tab;
+        background: none;
+    }
+
+    html .MuiStack-root:has(> [href="#/"]):has(> :hover) > :not(:hover) {
+        anchor-name: none !important;
+    }
+
+    .MuiStack-root:has(> [href="#/"]) > .MuiButton-text:hover {
+        anchor-name: --aech-tab;
+        background: none;
+    }
+}
+
 .MuiStack-root:has(> [href="#/"]) > .MuiButton-sizeMedium > .MuiButton-startIcon {
     display: none;
 }
@@ -115,8 +158,8 @@ html:has(#indexPage:not(.hide) #homeTab.is-active) .MuiStack-root:has(> [href="#
 }
 
 .MuiAppBar-root .MuiAvatar-root {
-    background: rgb(var(--aech-text) / 0.18);
-    color: rgb(var(--aech-text));
+    background: none;
+    color: inherit;
 }
 
 .emby-tab-button {
@@ -126,7 +169,8 @@ html:has(#indexPage:not(.hide) #homeTab.is-active) .MuiStack-root:has(> [href="#
 }
 
 .emby-tab-button-active {
-    background: rgb(var(--aech-text) / 0.18);
+    background: linear-gradient(rgb(255 255 255 / 0.26), rgb(255 255 255 / 0.1));
+    box-shadow: var(--aech-rim);
 }
 
 /* Artwork */
@@ -168,7 +212,6 @@ html:has(#indexPage:not(.hide) #homeTab.is-active) .MuiStack-root:has(> [href="#
 .countIndicator,
 .playedIndicator,
 .mediaSourceIndicator {
-    background: rgb(0 0 0 / 0.75);
     color: rgb(var(--aech-text));
 }
 
@@ -184,6 +227,22 @@ html:has(#indexPage:not(.hide) #homeTab.is-active) .MuiStack-root:has(> [href="#
 /* Controls that Dark leaves in Jellyfin blue */
 .mdl-slider-background-lower {
     background-color: rgb(var(--aech-accent));
+}
+
+.mdl-slider-background-flex {
+    background: rgb(var(--aech-text) / 0.28) !important;
+}
+
+.mdl-slider-background-upper {
+    background: rgb(var(--aech-text) / 0.2);
+}
+
+.checkboxIcon-checked {
+    color: #000;
+}
+
+.starIcon {
+    color: rgb(var(--aech-accent));
 }
 
 .mdl-slider {
@@ -388,7 +447,7 @@ html:has(.itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
 }
 
 .detailButton.btnPlay {
-    background: rgb(var(--aech-text));
+    background: rgb(var(--aech-text) / 0.85);
     color: #000;
 }
 
@@ -454,7 +513,217 @@ html:has(.itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
     }
 }
 
+/* Liquid glass, for controls and menus. Artwork stays artwork. */
+.MuiStack-root:has(> [href="#/"]),
+.MuiAppBar-root .MuiIconButton-root,
+.skinHeader .headerButton,
+.skinHeader .emby-tabs-slider,
+.emby-scrollbuttons-button,
+.alphaPicker,
+.raised,
+.fab,
+.MuiButton-contained:not(.MuiButton-containedPrimary, .MuiButton-containedError),
+.MuiChip-root,
+.detailButton,
+.cardOverlayButtonIcon,
+.countIndicator,
+.playedIndicator,
+.mediaSourceIndicator,
+.osdControls,
+.nowPlayingBar,
+.toast,
+.dialog:not(.dialog-fullscreen, .dialog-fixedSize),
+.MuiPopover-paper,
+.MuiDialog-paper,
+.MuiDrawer-paperAnchorLeft:not(.MuiDrawer-paperAnchorDockedLeft),
+.mainDrawer,
+.MuiSnackbarContent-root {
+    background: linear-gradient(rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.03)) var(--aech-tint) !important;
+    -webkit-backdrop-filter: blur(6px) saturate(1.8);
+    backdrop-filter: var(--aech-lens) blur(3px) saturate(1.8);
+    box-shadow: var(--aech-rim), 0 8px 24px rgb(0 0 0 / 0.3) !important;
+}
+
+/* Small, and straight on top of artwork. */
+.cardOverlayButtonIcon,
+.countIndicator,
+.playedIndicator,
+.mediaSourceIndicator {
+    --aech-tint: rgb(12 12 11 / 0.66);
+}
+
+/* Words sit on these, so they are darker and blur more. */
+.nowPlayingBar,
+.osdControls,
+.toast,
+.dialog,
+.MuiPopover-paper,
+.MuiDialog-paper,
+.MuiDrawer-paperAnchorLeft:not(.MuiDrawer-paperAnchorDockedLeft),
+.mainDrawer,
+.MuiSnackbarContent-root {
+    --aech-tint: rgb(18 18 17 / 0.72);
+    border-radius: 22px !important;
+    -webkit-backdrop-filter: blur(22px) saturate(1.8) !important;
+    backdrop-filter: var(--aech-lens) blur(18px) saturate(1.8) !important;
+}
+
+.dialog-fullscreen,
+.dialog-fixedSize {
+    border-radius: 0 !important;
+}
+
+/* Accent buttons are tinted glass. */
+.button-submit,
+.MuiButton-containedPrimary,
+.MuiButton-containedError {
+    background-image: linear-gradient(rgb(255 255 255 / 0.3), transparent 55%) !important;
+    box-shadow: var(--aech-rim), 0 8px 24px rgb(0 0 0 / 0.3) !important;
+}
+
+.button-submit {
+    background-color: rgb(var(--aech-accent)) !important;
+}
+
+.detailButton.btnPlay {
+    background: linear-gradient(#fff, transparent) rgb(var(--aech-text) / 0.8) !important;
+}
+
+.detailButton.btnPlay:hover,
+.detailButton.btnPlay:focus-visible {
+    background: linear-gradient(rgb(255 255 255 / 0.4), transparent) rgb(var(--aech-accent)) !important;
+}
+
+.raised,
+.MuiButton-contained:not(.MuiButtonGroup-grouped),
+.alphaPicker,
+.skinHeader .emby-tabs-slider,
+.MuiStack-root:has(> [href="#/"]) {
+    border-radius: 99px;
+}
+
+.MuiButtonGroup-contained,
+.MuiButtonGroup-firstButton {
+    border-start-start-radius: 99px;
+    border-end-start-radius: 99px;
+}
+
+.MuiButtonGroup-contained,
+.MuiButtonGroup-lastButton {
+    border-start-end-radius: 99px;
+    border-end-end-radius: 99px;
+}
+
+.MuiStack-root:has(> [href="#/"]) {
+    position: relative;
+    padding: 4px;
+}
+
+.skinHeader .emby-tabs-slider {
+    display: inline-block;
+    padding: 4px;
+}
+
+.MuiAppBar-root .MuiIconButton-root,
+.skinHeader .headerButton {
+    margin-inline-start: 0.4rem;
+}
+
+.MuiAppBar-root .MuiToolbar-root {
+    padding-block: 0.5rem;
+}
+
+.emby-scrollbuttons {
+    padding-top: 0.2em;
+}
+
+/* Fields */
+.emby-input,
+.emby-textarea,
+.emby-select-withcolor:not(.detailTrackSelect),
+.MuiFilledInput-root {
+    border: 0 !important;
+    border-radius: 14px !important;
+    background: rgb(255 255 255 / 0.07) !important;
+    box-shadow: var(--aech-rim);
+}
+
+.MuiFilledInput-root::before,
+.MuiFilledInput-root::after {
+    display: none;
+}
+
+.emby-input:focus,
+.emby-textarea:focus,
+.emby-select-withcolor:focus,
+.MuiFilledInput-root.Mui-focused {
+    box-shadow: 0 0 0 2px rgb(var(--aech-text)) !important;
+}
+
+/* Menus */
+.actionSheetMenuItem,
+.MuiMenuItem-root {
+    margin-inline: 0.4rem !important;
+    border-radius: 14px !important;
+}
+
+/* The player and music bars float */
+.videoOsdBottom {
+    padding-inline: 1.5rem;
+    will-change: auto; /* it would hide the video from the glass */
+}
+
+.osdControls {
+    padding: 0.75rem 1.25rem;
+}
+
+.appfooter {
+    background: none;
+}
+
+.nowPlayingBar {
+    margin: 0 1rem 1rem;
+}
+
+.nowPlayingBar-hidden {
+    transform: translateY(calc(100% + 1.5rem));
+}
+
+/* Glass gives a little when pressed */
+.raised,
+.detailButton,
+.cardOverlayButtonIcon,
+.MuiButton-contained,
+.MuiAppBar-root .MuiIconButton-root {
+    transition: transform 260ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.raised:active,
+.detailButton:active,
+.cardOverlayButton:active > .cardOverlayButtonIcon,
+.MuiButton-contained:active,
+.MuiAppBar-root .MuiIconButton-root:active {
+    transform: scale(0.92);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    :root {
+        --aech-tint: #1c1c1a !important;
+    }
+
+    .nowPlayingBar,
+    .osdControls,
+    .toast,
+    .dialog,
+    .MuiPopover-paper,
+    .MuiDialog-paper,
+    .MuiSnackbarContent-root {
+        --aech-tint: #1c1c1a;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
+    .MuiStack-root:has(> [href="#/"])::before,
     .homeSectionsContainer .overflowPortraitCard,
     .aechWide {
         transition: none;

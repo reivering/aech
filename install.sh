@@ -23,7 +23,7 @@ docker cp "$container:$web/index.html" "$tmp/index.html"
 grep -q '"id": "aech"' "$tmp/config.json" ||
     sed 's/"themes": \[[[:space:]]*$/&{ "name": "Aech", "id": "aech", "color": "#000000" },/' "$tmp/config.json" > "$tmp/config.new"
 grep -q 'themes/aech/aech.js' "$tmp/index.html" ||
-    sed 's#</body>#<script defer src="themes/aech/aech.js"></script></body>#' "$tmp/index.html" > "$tmp/index.new"
+    sed 's#</head>#<script src="themes/aech/aech.js"></script></head>#' "$tmp/index.html" > "$tmp/index.new"
 for file in config.json index.html; do
     new="$tmp/${file%.*}.new"
     [ ! -f "$new" ] || cat "$new" > "$tmp/$file"

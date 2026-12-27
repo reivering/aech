@@ -6,7 +6,8 @@ A black, artwork-first theme that lives inside Jellyfin. It appears in **Setting
 
 - Rest on a poster on the home screen and it opens into its wide artwork, with the facts and description below. Keyboard focus does the same.
 - Top 10 rows for movies and shows, ranked by the community ratings on your server.
-- A centred pill menu that the page fades under.
+- Liquid glass on the menu, buttons, tabs, dialogs, fields and player bars. In Chrome, Edge and other Chromium browsers it bends what is behind it. Other browsers get frosted glass.
+- Its own logo in place of Jellyfin's, in the menu, on the loading screen and in the browser tab.
 - Details pages that use the artwork as the page.
 
 ![Details page](docs/details.jpg)
@@ -41,7 +42,8 @@ Paste any of these in **Dashboard > Branding > Custom CSS**:
 - It themes the web client. Apps that draw their own screens, such as Android TV, are not affected.
 - Posters open with a mouse or keyboard. Touch screens keep plain posters.
 - The Top 10 headings are in English.
-- The login page follows the server's default theme, which stays Dark.
+- The login page follows the server's default theme, which stays Dark. It shows the Aech logo in browsers where someone uses Aech, and Jellyfin's logo in others.
+- The icon you get when you add Jellyfin to a phone's home screen is still Jellyfin's.
 - The browser console says `aech` does not exist in `theme.colorSchemes`. Jellyfin prints this for any theme it was not built with, and it has no effect.
 
 ## Files
@@ -49,7 +51,8 @@ Paste any of these in **Dashboard > Branding > Custom CSS**:
 | File | What it does |
 |---|---|
 | `aech/theme.css` | The theme. It imports Jellyfin's Dark theme and changes it. |
-| `aech/aech.js` | Opens posters and adds the Top 10 rows. Does nothing on other themes. |
+| `aech/aech.js` | Opens posters, adds the Top 10 rows and bends light through the glass. Does nothing on other themes. |
+| `aech/logo.svg`, `aech/logo.css` | The logo, and where it replaces Jellyfin's. |
 | `aech/archivo.woff2` | The Archivo typeface ([licence](aech/archivo-OFL.txt)), so nothing loads from outside your server. |
 | `install.sh` | Copies the folder into the container and adds Aech to `config.json` and `index.html`. |
 | `test.sh` | Checks the installer against the official image. |
