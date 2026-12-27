@@ -6,6 +6,18 @@
     const active = () => able && root.dataset.theme === 'aech';
     const el = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text ?? '' });
 
+    // Jellyfin remembers the theme on each device, so one that saved Dark before Aech was installed never sees the new default.
+    // Clear that once. Picking Dark after this sticks.
+    if (!localStorage.aechSeen) {
+        for (const key of Object.keys(localStorage)) {
+            if (key.endsWith('-appTheme') && localStorage[key] === 'dark') localStorage.removeItem(key);
+        }
+        localStorage.aechSeen = '1';
+    }
+
+    // Phones cannot hard-refresh. Recheck our files so an update shows on the next visit.
+    for (const file of ['theme.css', 'logo.css', 'aech.js']) fetch(`themes/aech/${file}`, { cache: 'no-cache' }).catch(() => {});
+
     /* Focused poster opens into its backdrop */
     const POSTER = '.homeSectionsContainer .overflowPortraitCard';
     let target = null;

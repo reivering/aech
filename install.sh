@@ -38,4 +38,4 @@ chmod -R u=rwX,go=rX "$here/aech"
     docker cp "$tmp/config.json" "$container:$web/config.json"
 } || fail "Docker could not write to $web. Is it mounted read-only?"
 
-echo "Aech is installed and is now the default theme. Hard-refresh Jellyfin to see it. Anyone who saved another theme keeps it, and can switch in Settings > Display."
+echo "Aech is installed and is now the default theme. Hard-refresh Jellyfin to see it, or on a phone or TV close it fully and open it again. Devices on Dark switch to Aech once. Any other saved theme stays; change it in Settings > Display."

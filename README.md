@@ -25,7 +25,7 @@ For Jellyfin 12.4 in Docker, with the official or the linuxserver image. On the 
 ./install.sh jellyfin   # your container's name
 ```
 
-Then hard-refresh Jellyfin (Ctrl+Shift+R, or Cmd+Shift+R on a Mac). Anyone who saved a different theme keeps it until they choose Aech in **Settings > Display**. The dashboard has its own theme setting on the same page.
+Then hard-refresh Jellyfin (Ctrl+Shift+R, or Cmd+Shift+R on a Mac). Phones, TVs and browsers that were on Jellyfin's Dark theme switch to Aech once. Any other saved theme stays until you choose Aech in **Settings > Display**, and so does Dark if you pick it again. The dashboard has its own theme setting on the same page.
 
 **Run `./install.sh` again after every Jellyfin update**, and any other time the container is recreated. Both bring back Jellyfin's own web files, and people see something close to Dark until you do.
 

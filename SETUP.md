@@ -64,7 +64,7 @@ done
 ## 5. Tell the user
 
 - Hard-refresh Jellyfin: Ctrl+Shift+R, or Cmd+Shift+R on a Mac. The page should be black, with a white "H" logo.
-- Anyone who saved another theme keeps it. They can switch in **Settings > Display > Theme**. The dashboard has its own setting on the same page.
+- Jellyfin remembers the theme on each device. A device on Dark switches to Aech once, on its next visit. Any other saved theme stays, and so does Dark if someone picks it again. Change it in **Settings > Display > Theme**. The dashboard has its own setting on the same page.
 - Run `./install.sh` again after every Jellyfin update, and any other time the container is recreated. Give them the full command, with the folder and container name filled in.
 - Android TV, Roku and Samsung TV apps do not change, because they do not use the server's web files. TVs with a browser older than Chrome 87 show Jellyfin's Dark theme.
 
@@ -85,7 +85,7 @@ The user can do it in the browser: **Dashboard > Branding > Enable the splash sc
 | `could not find Jellyfin's web files` | The image keeps them somewhere new. Find them with `docker exec "$CONTAINER" find / -name config.json -path '*web*' 2>/dev/null`, then add that folder to the `for web in` line in `install.sh`. |
 | `... has changed shape. Nothing was modified.` | This Jellyfin version is not supported yet. Do not force it. Tell the user which version they run. |
 | `Docker could not write to ...` | The web folder is probably mounted read-only. Show the user the mount from `docker inspect "$CONTAINER"` and ask how to proceed. |
-| Verify passes, but the browser shows the old look | Hard-refresh, or try a private window. If the private window is right, that browser has another theme saved: change it in **Settings > Display**. |
+| Verify passes, but the browser shows the old look | Hard-refresh. On a phone or TV, close Jellyfin fully and open it again, twice if needed. Or try a private window. If the private window is right, that browser has another theme saved: change it in **Settings > Display**. |
 | The login page has no faces to pick | Every user is hidden from login screens. The user can change that per person in **Dashboard > Users**. |
 | Verify fails, but the install succeeded | `$URL` may point at another server, or a base URL is set. With base URL `/jellyfin`, use `http://localhost:8096/jellyfin`. |
 | The console says `aech` does not exist in `theme.colorSchemes` | Harmless. Leave it. |

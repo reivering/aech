@@ -653,6 +653,13 @@
         margin-inline-start: 0.4rem;
     }
 
+    @media (max-width: 359px) {
+        .MuiAppBar-root .MuiIconButton-root {
+            margin-inline: 0;
+            padding: 0.55rem;
+        }
+    }
+
     /* The older header has no room to spare on a phone. */
     @media (min-width: 40em) {
         .skinHeader .headerButton {
@@ -952,6 +959,30 @@
         .homeSectionsContainer .overflowPortraitCard,
         .aechWide {
             transition: none;
+        }
+    }
+
+    /* Media Bar plugin */
+    #slides-container .detailButton {
+        font-family: inherit;
+    }
+
+    #slides-container .favorite-button {
+        background: var(--aech-tint) !important;
+        box-shadow: var(--aech-rim);
+    }
+
+    /* On a phone its gear and pause icons land on the edge of its card. The gap beside the dots is always free. */
+    @media (max-width: 767px) and (orientation: portrait) {
+        #slides-container .pause-button,
+        #slides-container .ss-settings-toggle {
+            top: auto;
+            bottom: calc(var(--slideshow-height) - var(--slideshow-content-top));
+        }
+
+        #slides-container .ss-chrome i {
+            display: block;
+            font-size: 1.5rem;
         }
     }
 
