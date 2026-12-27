@@ -31,8 +31,11 @@ for file in config.json index.html; do
 done
 
 chmod -R u=rwX,go=rX "$here/aech"
-docker cp "$here/aech" "$container:$web/themes/"
-docker cp "$tmp/index.html" "$container:$web/index.html"
-docker cp "$tmp/config.json" "$container:$web/config.json"
+# config.json goes last: the theme is only offered once everything else is in place.
+{
+    docker cp "$here/aech" "$container:$web/themes/" &&
+    docker cp "$tmp/index.html" "$container:$web/index.html" &&
+    docker cp "$tmp/config.json" "$container:$web/config.json"
+} || fail "Docker could not write to $web. Is it mounted read-only?"
 
 echo "Aech is installed. Reload Jellyfin, then pick it in Settings > Display > Theme."

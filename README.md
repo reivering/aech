@@ -13,11 +13,9 @@ A black, artwork-first theme that lives inside Jellyfin. It appears in **Setting
 
 ## Install
 
-For Jellyfin 12.4 in Docker, with the official or the linuxserver image. On the machine that runs Docker:
+For Jellyfin 12.4 in Docker, with the official or the linuxserver image. On the machine that runs Docker, from this folder:
 
 ```sh
-git clone <this repository> aech
-cd aech
 ./install.sh jellyfin   # your container's name
 ```
 
