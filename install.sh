@@ -20,13 +20,13 @@ done
 docker cp "$container:$web/index.html" "$tmp/index.html"
 
 # Prepare and check both files before the container is touched.
-grep -q '"id": "aech"' "$tmp/config.json" ||
-    sed 's/"themes": \[[[:space:]]*$/&{ "name": "Aech", "id": "aech", "color": "#000000" },/' "$tmp/config.json" > "$tmp/config.new"
-grep -q 'themes/aech/aech.js' "$tmp/index.html" ||
-    sed 's#</head>#<script src="themes/aech/aech.js"></script></head>#' "$tmp/index.html" > "$tmp/index.new"
+# Each one drops what an earlier install added. Jellyfin uses the first theme marked as default, so Aech goes first.
+sed -e 's/{ "name": "Aech"[^}]*},//' \
+    -e 's/"themes": \[[[:space:]]*$/&{ "name": "Aech", "id": "aech", "color": "#000000", "default": true },/' "$tmp/config.json" > "$tmp/config.new"
+sed -e 's#<script[^>]*themes/aech/aech.js"></script>##' \
+    -e 's#</head>#<script src="themes/aech/aech.js"></script></head>#' "$tmp/index.html" > "$tmp/index.new"
 for file in config.json index.html; do
-    new="$tmp/${file%.*}.new"
-    [ ! -f "$new" ] || cat "$new" > "$tmp/$file"
+    cat "$tmp/${file%.*}.new" > "$tmp/$file"
     grep -q aech "$tmp/$file" || fail "Jellyfin's $file has changed shape. Nothing was modified."
 done
 
@@ -38,4 +38,4 @@ chmod -R u=rwX,go=rX "$here/aech"
     docker cp "$tmp/config.json" "$container:$web/config.json"
 } || fail "Docker could not write to $web. Is it mounted read-only?"
 
-echo "Aech is installed. Reload Jellyfin, then pick it in Settings > Display > Theme."
+echo "Aech is installed and is now the default theme. Hard-refresh Jellyfin to see it. Anyone who saved another theme keeps it, and can switch in Settings > Display."

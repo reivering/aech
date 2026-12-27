@@ -132,13 +132,14 @@
         root.style.setProperty('--aech-lens', on ? 'url("#aechLens")' : null);
     }
 
-    /* Logo. The splash and login pages come before the theme, so remember who uses it. */
+    /* Logo. The splash comes before the theme, so go by the saved choice. No saved choice means the default, Aech. */
     const logo = Object.assign(el('link'), { rel: 'stylesheet', href: 'themes/aech/logo.css' });
     const icon = document.querySelector('link[rel="shortcut icon"]');
     const jellyfinIcon = icon?.href;
 
     function brand() {
-        const on = active() || Object.keys(localStorage).some(key => key.endsWith('-appTheme') && localStorage[key] === 'aech');
+        const saved = Object.keys(localStorage).filter(key => key.endsWith('-appTheme')).map(key => localStorage[key]);
+        const on = active() || !saved.length || saved.includes('aech');
         if (logo.isConnected === on) return;
         on ? document.head.append(logo) : logo.remove();
         if (icon) icon.href = on ? 'themes/aech/logo.svg' : jellyfinIcon;

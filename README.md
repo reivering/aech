@@ -1,6 +1,6 @@
 # Aech for Jellyfin
 
-A black, artwork-first theme that lives inside Jellyfin. It appears in **Settings > Display > Theme**, next to Dark and Light, and each user can choose it.
+A black, artwork-first theme that lives inside Jellyfin. Installing it makes it the default for everyone on the server, login page included. Dark, Light and the rest stay in **Settings > Display > Theme** for anyone who prefers them.
 
 ![Home screen with a Top 10 row and an open poster](docs/home.jpg)
 
@@ -8,11 +8,16 @@ A black, artwork-first theme that lives inside Jellyfin. It appears in **Setting
 - Top 10 rows for movies and shows, ranked by the community ratings on your server.
 - Liquid glass on the menu, buttons, tabs, dialogs, fields and player bars. In Chrome, Edge and other Chromium browsers it bends what is behind it. Other browsers get frosted glass.
 - Its own logo in place of Jellyfin's, in the menu, on the loading screen and in the browser tab.
+- A login page with a face for each person, on a wall of your own posters or in a beam of light.
 - Details pages that use the artwork as the page.
+
+![Login page](docs/login.jpg)
 
 ![Details page](docs/details.jpg)
 
 ## Install
+
+**Using an AI assistant?** Tell it: *"Read SETUP.md in this folder and set Aech up on my Jellyfin."* [SETUP.md](SETUP.md) has every step, check and fix.
 
 For Jellyfin 12.4 in Docker, with the official or the linuxserver image. On the machine that runs Docker, from this folder:
 
@@ -20,11 +25,17 @@ For Jellyfin 12.4 in Docker, with the official or the linuxserver image. On the 
 ./install.sh jellyfin   # your container's name
 ```
 
-Reload Jellyfin, then choose Aech in **Settings > Display**. The same page has a separate theme setting for the dashboard.
+Then hard-refresh Jellyfin (Ctrl+Shift+R, or Cmd+Shift+R on a Mac). Anyone who saved a different theme keeps it until they choose Aech in **Settings > Display**. The dashboard has its own theme setting on the same page.
 
-**After a Jellyfin update, run `./install.sh` again.** An update replaces Jellyfin's web files. Until you run it, people who chose Aech see something close to Dark.
+**Run `./install.sh` again after every Jellyfin update**, and any other time the container is recreated. Both bring back Jellyfin's own web files, and people see something close to Dark until you do.
 
 To remove it, recreate the container, for example with `docker compose up -d --force-recreate jellyfin`.
+
+## Posters on the login page
+
+The login page shows a beam of light until you turn on Jellyfin's splash screen: **Dashboard > Branding > Enable the splash screen image**, then **Scan All Libraries** on the dashboard to build the picture. Anyone who can open the login page will see those posters.
+
+To see faces to pick from, users must not be hidden from login screens (**Dashboard > Users**).
 
 ## Change it
 
@@ -42,7 +53,6 @@ Paste any of these in **Dashboard > Branding > Custom CSS**:
 - It themes the web client. Apps that draw their own screens, such as Android TV, are not affected.
 - Posters open with a mouse or keyboard. Touch screens keep plain posters.
 - The Top 10 headings are in English.
-- The login page follows the server's default theme, which stays Dark. It shows the Aech logo in browsers where someone uses Aech, and Jellyfin's logo in others.
 - The icon you get when you add Jellyfin to a phone's home screen is still Jellyfin's.
 - The browser console says `aech` does not exist in `theme.colorSchemes`. Jellyfin prints this for any theme it was not built with, and it has no effect.
 
@@ -55,6 +65,7 @@ Paste any of these in **Dashboard > Branding > Custom CSS**:
 | `aech/logo.svg`, `aech/logo.css` | The logo, and where it replaces Jellyfin's. |
 | `aech/archivo.woff2` | The Archivo typeface ([licence](aech/archivo-OFL.txt)), so nothing loads from outside your server. |
 | `install.sh` | Copies the folder into the container and adds Aech to `config.json` and `index.html`. |
+| `SETUP.md` | Setup steps written for an AI assistant. |
 | `test.sh` | Checks the installer against the official image. |
 
 The pictures show made-up films. Photos are from [Lorem Picsum](https://picsum.photos).

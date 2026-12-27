@@ -1,4 +1,4 @@
-/* Aech's mark in place of Jellyfin's. aech.js also loads this on the splash and login pages. */
+/* Aech's mark in place of Jellyfin's. aech.js also loads this on the loading screen. */
 img[src*="icon-transparent"] {
     content: url("logo.svg");
 }

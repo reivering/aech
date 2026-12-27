@@ -689,6 +689,154 @@ html:has(.itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
     transform: translateY(calc(100% + 1.5rem));
 }
 
+/* Login. Behind it is Jellyfin's splash screen artwork if the server has that on, otherwise a projector beam. */
+html:has(:is(#loginPage, #forgotPasswordPage):not(.hide)) .MuiStack-root:has(> [href="#/"]),
+html:has(:is(#loginPage, #forgotPasswordPage):not(.hide)) .pageTitleWithDefaultLogo {
+    visibility: hidden;
+}
+
+html:has(:is(#loginPage, #forgotPasswordPage):not(.hide)) .backgroundContainer {
+    opacity: 1;
+    background:
+        linear-gradient(transparent 35%, #000 95%),
+        conic-gradient(from 152deg at 50% -9rem, transparent, rgb(var(--aech-text) / 0.2) 22deg 34deg, transparent 56deg) #000;
+}
+
+html:has(:is(#loginPage, #forgotPasswordPage):not(.hide)) .backgroundContainer.withBackdrop {
+    background: radial-gradient(rgb(0 0 0 / 0.93) 30%, rgb(0 0 0 / 0.5) 85%);
+}
+
+:is(#loginPage, #forgotPasswordPage):not(.hide) {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    overflow: auto;
+    padding: 2rem 0 !important;
+}
+
+:is(#loginPage, #forgotPasswordPage) > div {
+    width: 100%;
+    margin: auto;
+    padding-bottom: 0 !important;
+}
+
+:is(#loginPage, #forgotPasswordPage) > div::before {
+    content: "";
+    display: block;
+    height: 4.5rem;
+    margin-bottom: 1.5rem;
+    background: url("logo.svg") center / contain no-repeat;
+}
+
+:is(#loginPage, #forgotPasswordPage) h1 {
+    margin: 0 0 1.5rem !important;
+    color: rgb(var(--aech-text));
+    font-size: 1.6rem;
+    font-weight: 650;
+}
+
+#divUsers {
+    justify-content: center;
+    gap: 1.25rem;
+    max-width: 52rem;
+    margin: 0 auto 2.5rem;
+}
+
+#divUsers > .card {
+    width: clamp(5.5rem, 24vw, 8.5rem);
+    padding: 0;
+    transition: opacity var(--aech-ease);
+}
+
+#divUsers .cardBox {
+    margin: 0;
+    padding: 0 !important;
+}
+
+#divUsers .cardScalable,
+#divUsers .cardScalable::after {
+    border-radius: 50%;
+}
+
+#divUsers .cardScalable {
+    overflow: hidden;
+}
+
+#divUsers .cardImage {
+    background: linear-gradient(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.05)) #1a1a19;
+}
+
+#divUsers .cardText {
+    padding-top: 0.75rem;
+    font-size: 1.05rem;
+    font-weight: 550;
+    text-align: center !important;
+}
+
+#divUsers:has(> :is(:hover, :focus-visible)) > :not(:hover, :focus-visible) {
+    opacity: 0.55;
+}
+
+#divUsers > :is(:hover, :focus-visible) .cardScalable::after {
+    border-width: 3px;
+    opacity: 1;
+}
+
+:is(#loginPage, #forgotPasswordPage) form {
+    box-sizing: border-box;
+    width: min(24rem, 100%);
+    max-width: none;
+    margin-bottom: 1.25rem !important;
+    padding: 1.75rem;
+    border-radius: 28px;
+    background: linear-gradient(rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.02)) rgb(18 18 17 / 0.6);
+    -webkit-backdrop-filter: blur(22px) saturate(1.8);
+    backdrop-filter: var(--aech-lens) blur(18px) saturate(1.8);
+    box-shadow: var(--aech-rim), 0 24px 80px rgb(0 0 0 / 0.5);
+}
+
+:is(#loginPage, #forgotPasswordPage) .emby-input {
+    padding: 0.8rem 1rem;
+}
+
+#loginPage .button-submit {
+    padding-block: 1rem;
+}
+
+/* Everything but signing in steps back to a quiet link. */
+#loginPage .readOnlyContent {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: none;
+    text-shadow: 0 0 2px #000, 0 0 10px #000;
+}
+
+#loginPage .loginDisclaimerContainer {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+#loginPage .raised:not(.button-submit) {
+    width: auto;
+    margin: 0 auto;
+    background: none !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none !important;
+    color: rgb(var(--aech-text) / 0.85);
+}
+
+#loginPage .readOnlyContent > .raised {
+    margin: 0;
+}
+
+#loginPage .raised:not(.button-submit):is(:hover, :focus-visible) {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+}
+
 /* Glass gives a little when pressed */
 .raised,
 .detailButton,
