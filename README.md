@@ -49,9 +49,12 @@ Paste any of these in **Dashboard > Branding > Custom CSS**:
 
 ## Limits
 
-- Tested on Jellyfin 12.4 in Chromium. Other versions are untested.
-- It themes the web client. Apps that draw their own screens, such as Android TV, are not affected.
-- Posters open with a mouse or keyboard. Touch screens keep plain posters.
+- Made for Jellyfin 12.4. Other versions are untested.
+- Tested in Chromium, Firefox and WebKit (Safari's engine), at sizes from a 320px phone to a 2560px desktop, and in Jellyfin's TV layout. These were browser tests, not real phones and TVs.
+- It needs a browser from about 2021 (Chrome 87 or later). Older ones, such as LG TVs from before 2022, show Jellyfin's Dark theme with the Aech logo.
+- It themes the web client, and apps that load it from your server. Apps with their own screens or their own copy of the web client, such as Android TV, Roku and Samsung TVs, are not affected.
+- Posters open with a mouse, a keyboard or a TV remote. Touch screens keep plain posters.
+- In the TV layout the glass is nearly solid, because TV chips are too slow to blur.
 - The Top 10 headings are in English.
 - The icon you get when you add Jellyfin to a phone's home screen is still Jellyfin's.
 - The browser console says `aech` does not exist in `theme.colorSchemes`. Jellyfin prints this for any theme it was not built with, and it has no effect.

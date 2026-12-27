@@ -2,7 +2,8 @@
 // Does nothing for people who use another theme.
 (() => {
     const root = document.documentElement;
-    const active = () => root.dataset.theme === 'aech';
+    const able = window.CSS?.supports('inset: 0'); // the same test as theme.css
+    const active = () => able && root.dataset.theme === 'aech';
     const el = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text ?? '' });
 
     /* Focused poster opens into its backdrop */
@@ -127,6 +128,7 @@
     lens.innerHTML = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="aechLens" primitiveUnits="objectBoundingBox" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feImage href="data:image/svg+xml,${encodeURIComponent(map)}" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale=".3" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`;
 
     function bend(on) {
+        on = on && !root.classList.contains('layout-tv');
         if (!window.chrome || !document.body || lens.isConnected === on) return;
         on ? document.body.append(lens) : lens.remove();
         root.style.setProperty('--aech-lens', on ? 'url("#aechLens")' : null);

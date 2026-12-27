@@ -2,878 +2,973 @@
 @import url("../dark/theme.css");
 @import url("logo.css");
 
-@font-face {
-    font-family: Archivo;
-    src: url("archivo.woff2") format("woff2");
-    font-weight: 100 900;
-    font-stretch: 62% 125%;
-    font-display: swap;
-}
-
-:root {
-    /* Change these from Dashboard > Branding > Custom CSS. */
-    --aech-accent: 255 255 255;
-    --aech-poster: clamp(8.75rem, 15vw, 19rem);
-
-    --aech-text: 244 240 232;
-    --aech-tint: rgb(20 20 19 / 0.48);
-    --aech-rim:
-        inset 1px 1px 1px -0.5px rgb(255 255 255 / 0.6),
-        inset -1px -1px 1px -0.5px rgb(255 255 255 / 0.35),
-        inset 0 0 12px rgb(255 255 255 / 0.08);
-    /* aech.js fills this in where the browser can bend light behind an element. */
-    --aech-lens: ;
-    --aech-gap: 0.75rem;
-    --aech-ease: 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
-    --aech-frame: calc((var(--aech-poster) - var(--aech-gap)) * 1.5);
-
-    --jf-card-borderRadius: 4px;
-    --jf-palette-primary-main: rgb(var(--aech-accent));
-    --jf-palette-primary-mainChannel: var(--aech-accent);
-    --jf-palette-primary-light: rgb(var(--aech-accent));
-    --jf-palette-primary-dark: color-mix(in srgb, rgb(var(--aech-accent)) 80%, #000);
-    --jf-palette-primary-contrastText: #000;
-    --jf-palette-secondary-main: rgb(var(--aech-accent));
-    --jf-palette-secondary-mainChannel: var(--aech-accent);
-    --jf-palette-secondary-contrastText: #000;
-    --jf-palette-starIcon-main: rgb(var(--aech-accent));
-    --jf-palette-background-default: #000;
-    --jf-palette-background-defaultChannel: 0 0 0;
-    --jf-palette-background-paper: #111110;
-    --jf-palette-background-paperChannel: 17 17 16;
-    --jf-palette-AppBar-defaultBg: #000;
-    --jf-palette-AppBar-transparentBg: transparent;
-    --jf-palette-text-primary: rgb(var(--aech-text));
-    --jf-palette-text-primaryChannel: var(--aech-text);
-    --jf-palette-text-secondary: rgb(var(--aech-text) / 0.66);
-    --jf-palette-text-secondaryChannel: var(--aech-text);
-    --jf-palette-divider: rgb(var(--aech-text) / 0.12);
-    --jf-palette-Button-inheritContainedBg: #232321;
-    --jf-palette-Button-inheritContainedHoverBg: #353532;
-    --jf-palette-SnackbarContent-bg: #232321;
-    --jf-palette-info-main: #6b6963;
-}
-
-/* Type */
-html,
-[class*="Mui"]:not(.MuiIcon-root, .MuiSvgIcon-root) {
-    font-family: Archivo, "Noto Sans", sans-serif;
-}
-
-* {
-    scrollbar-color: #3a3a37 transparent;
-}
-
-.sectionTitle {
-    color: var(--jf-palette-text-primary);
-    font-size: 1.3rem;
-    font-weight: 650;
-}
-
-.cardTextCentered,
-.cardTextCentered > .textActionButton {
-    text-align: start !important;
-}
-
-.cardText-first {
-    padding-top: 0.6em;
-    font-weight: 550;
-}
-
-/* Header: a pill menu that the page fades under */
-.MuiAppBar-root,
-.skinHeader {
-    background: linear-gradient(rgb(0 0 0 / 0.8), transparent) !important;
-    box-shadow: none !important;
-}
-
-.MuiStack-root:has(> [href="#/"]) > .MuiButton-text {
-    padding: 0.45em 1.1em;
-    border-radius: 99px;
-    color: rgb(var(--aech-text) / 0.8);
-    font-size: 1rem;
-    font-weight: 600;
-}
-
-.MuiStack-root:has(> [href="#/"]) > .MuiButton-text:hover {
-    background: rgb(var(--aech-text) / 0.1);
-    color: rgb(var(--aech-text));
-}
-
-.MuiStack-root:has(> [href="#/"]) > .MuiButton-textPrimary,
-html:has(#indexPage:not(.hide) #homeTab.is-active) .MuiStack-root:has(> [href="#/"]) > [href="#/"] {
-    background: rgb(var(--aech-text) / 0.18);
-    color: rgb(var(--aech-text));
-}
-
-/* One drop of glass slides between the tabs. */
-@supports (anchor-name: --a) {
-    .MuiStack-root:has(> [href="#/"])::before {
-        content: "";
-        position: absolute;
-        position-anchor: --aech-tab;
-        inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
-        border-radius: 99px;
-        background: linear-gradient(rgb(255 255 255 / 0.26), rgb(255 255 255 / 0.1));
-        box-shadow: var(--aech-rim);
-        opacity: 0;
-        transition: inset 420ms cubic-bezier(0.3, 1.35, 0.5, 1), opacity 200ms;
+/* Browsers without inset (Chrome before 87, on older TVs) keep plain Dark instead of half a theme. */
+@supports (inset: 0) {
+    @font-face {
+        font-family: Archivo;
+        src: url("archivo.woff2") format("woff2");
+        font-weight: 100 900;
+        font-stretch: 62% 125%;
+        font-display: swap;
     }
 
-    .MuiStack-root:has(> [href="#/"]):has(> .MuiButton-textPrimary, > :hover)::before,
-    html:has(#indexPage:not(.hide) #homeTab.is-active) .MuiStack-root:has(> [href="#/"])::before {
-        opacity: 1;
+    :root {
+        /* Change these from Dashboard > Branding > Custom CSS. */
+        --aech-accent: 255 255 255;
+        --aech-poster: clamp(8.75rem, 15vw, 19rem);
+
+        --aech-text: 244 240 232;
+        --aech-tint: rgb(20 20 19 / 0.48);
+        --aech-rim:
+            inset 1px 1px 1px -0.5px rgb(255 255 255 / 0.6),
+            inset -1px -1px 1px -0.5px rgb(255 255 255 / 0.35),
+            inset 0 0 12px rgb(255 255 255 / 0.08);
+        /* aech.js fills this in where the browser can bend light behind an element. */
+        --aech-lens: ;
+        --aech-gap: 0.75rem;
+        --aech-ease: 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+        --aech-frame: calc((var(--aech-poster) - var(--aech-gap)) * 1.5);
+
+        --jf-card-borderRadius: 4px;
+        --jf-palette-primary-main: rgb(var(--aech-accent));
+        --jf-palette-primary-mainChannel: var(--aech-accent);
+        --jf-palette-primary-light: rgb(var(--aech-accent));
+        --jf-palette-primary-dark: color-mix(in srgb, rgb(var(--aech-accent)) 80%, #000);
+        --jf-palette-primary-contrastText: #000;
+        --jf-palette-secondary-main: rgb(var(--aech-accent));
+        --jf-palette-secondary-mainChannel: var(--aech-accent);
+        --jf-palette-secondary-contrastText: #000;
+        --jf-palette-starIcon-main: rgb(var(--aech-accent));
+        --jf-palette-background-default: #000;
+        --jf-palette-background-defaultChannel: 0 0 0;
+        --jf-palette-background-paper: #111110;
+        --jf-palette-background-paperChannel: 17 17 16;
+        --jf-palette-AppBar-defaultBg: #000;
+        --jf-palette-AppBar-transparentBg: transparent;
+        --jf-palette-text-primary: rgb(var(--aech-text));
+        --jf-palette-text-primaryChannel: var(--aech-text);
+        --jf-palette-text-secondary: rgb(var(--aech-text) / 0.66);
+        --jf-palette-text-secondaryChannel: var(--aech-text);
+        --jf-palette-divider: rgb(var(--aech-text) / 0.12);
+        --jf-palette-Button-inheritContainedBg: #232321;
+        --jf-palette-Button-inheritContainedHoverBg: #353532;
+        --jf-palette-SnackbarContent-bg: #232321;
+        --jf-palette-info-main: #6b6963;
+    }
+
+    /* Type */
+    html,
+    [class*="Mui"]:not(.MuiIcon-root):not(.MuiSvgIcon-root) {
+        font-family: Archivo, "Noto Sans", sans-serif;
+    }
+
+    * {
+        scrollbar-color: #3a3a37 transparent;
+    }
+
+    .sectionTitle {
+        color: var(--jf-palette-text-primary);
+        font-size: 1.3rem;
+        font-weight: 650;
+    }
+
+    .cardTextCentered,
+    .cardTextCentered > .textActionButton {
+        text-align: start !important;
+    }
+
+    .cardText-first {
+        padding-top: 0.6em;
+        font-weight: 550;
+    }
+
+    /* Header: a pill menu that the page fades under */
+    .MuiAppBar-root,
+    .skinHeader {
+        background: linear-gradient(rgb(0 0 0 / 0.8), transparent) !important;
+        box-shadow: none !important;
+    }
+
+    .MuiStack-root:has(> [href="#/"]) > .MuiButton-text {
+        padding: 0.45em 1.1em;
+        border-radius: 99px;
+        color: rgb(var(--aech-text) / 0.8);
+        font-size: 1rem;
+        font-weight: 600;
+    }
+
+    .MuiStack-root:has(> [href="#/"]) > .MuiButton-text:hover {
+        background: rgb(var(--aech-text) / 0.1);
+        color: rgb(var(--aech-text));
     }
 
     .MuiStack-root:has(> [href="#/"]) > .MuiButton-textPrimary,
     html:has(#indexPage:not(.hide) #homeTab.is-active) .MuiStack-root:has(> [href="#/"]) > [href="#/"] {
-        anchor-name: --aech-tab;
+        background: rgb(var(--aech-text) / 0.18);
+        color: rgb(var(--aech-text));
+    }
+
+    /* One drop of glass slides between the tabs. */
+    @supports (anchor-name: --a) {
+        .MuiStack-root:has(> [href="#/"])::before {
+            content: "";
+            position: absolute;
+            position-anchor: --aech-tab;
+            inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+            border-radius: 99px;
+            background: linear-gradient(rgb(255 255 255 / 0.26), rgb(255 255 255 / 0.1));
+            box-shadow: var(--aech-rim);
+            opacity: 0;
+            transition: inset 420ms cubic-bezier(0.3, 1.35, 0.5, 1), opacity 200ms;
+        }
+
+        .MuiStack-root:has(> [href="#/"]):has(> .MuiButton-textPrimary, > :hover)::before,
+        html:has(#indexPage:not(.hide) #homeTab.is-active) .MuiStack-root:has(> [href="#/"])::before {
+            opacity: 1;
+        }
+
+        .MuiStack-root:has(> [href="#/"]) > .MuiButton-textPrimary,
+        html:has(#indexPage:not(.hide) #homeTab.is-active) .MuiStack-root:has(> [href="#/"]) > [href="#/"] {
+            anchor-name: --aech-tab;
+            background: none;
+        }
+
+        html .MuiStack-root:has(> [href="#/"]):has(> :hover) > :not(:hover) {
+            anchor-name: none !important;
+        }
+
+        .MuiStack-root:has(> [href="#/"]) > .MuiButton-text:hover {
+            anchor-name: --aech-tab;
+            background: none;
+        }
+    }
+
+    .MuiStack-root:has(> [href="#/"]) > .MuiButton-sizeMedium > .MuiButton-startIcon {
+        display: none;
+    }
+
+    @media (min-width: 900px) {
+        /* Equal spacers on both sides keep the menu centred and let it give way when it runs out of room. */
+        .MuiToolbar-root:has(> .MuiStack-root > [href="#/"])::before {
+            content: "";
+            flex: 1 1 2.75rem;
+        }
+
+        .MuiStack-root:has(> [href="#/"]) + .MuiBox-root {
+            flex: 1 1 0;
+        }
+    }
+
+    .MuiAppBar-root .MuiAvatar-root {
         background: none;
+        color: inherit;
     }
 
-    html .MuiStack-root:has(> [href="#/"]):has(> :hover) > :not(:hover) {
-        anchor-name: none !important;
+    .emby-tab-button {
+        padding: 0.5em 1.1em;
+        border-radius: 99px;
+        font-weight: 600;
     }
 
-    .MuiStack-root:has(> [href="#/"]) > .MuiButton-text:hover {
-        anchor-name: --aech-tab;
-        background: none;
+    .emby-tab-button-active {
+        background: linear-gradient(rgb(255 255 255 / 0.26), rgb(255 255 255 / 0.1));
+        box-shadow: var(--aech-rim);
     }
-}
 
-.MuiStack-root:has(> [href="#/"]) > .MuiButton-sizeMedium > .MuiButton-startIcon {
-    display: none;
-}
+    /* Artwork */
+    .cardBox:not(.visualCardBox) .cardPadder {
+        background-color: #161615;
+    }
 
-@media (min-width: 900px) {
-    /* Equal spacers on both sides keep the menu centred and let it give way when it runs out of room. */
-    .MuiToolbar-root:has(> .MuiStack-root > [href="#/"])::before {
+    .cardImageContainer,
+    .cardContent,
+    .cardPadder,
+    .blurhash-canvas,
+    .cardOverlayContainer {
+        border-radius: var(--jf-card-borderRadius) !important;
+    }
+
+    /* A layer of its own, because an outline would sit under the artwork. */
+    .cardScalable::after {
         content: "";
-        flex: 1 1 2.75rem;
+        position: absolute;
+        z-index: 2;
+        inset: 0;
+        border: 2px solid rgb(var(--aech-text));
+        border-radius: var(--jf-card-borderRadius);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 160ms;
     }
 
-    .MuiStack-root:has(> [href="#/"]) + .MuiBox-root {
-        flex: 1 1 0;
+    .card-hoverable:hover .cardScalable::after,
+    .card:focus .cardScalable::after {
+        opacity: 1;
     }
-}
 
-.MuiAppBar-root .MuiAvatar-root {
-    background: none;
-    color: inherit;
-}
+    .cardScalable:has(> :focus-visible)::after {
+        opacity: 1;
+    }
 
-.emby-tab-button {
-    padding: 0.5em 1.1em;
-    border-radius: 99px;
-    font-weight: 600;
-}
+    .cardOverlayContainer {
+        background: linear-gradient(transparent 55%, rgb(0 0 0 / 0.75));
+    }
 
-.emby-tab-button-active {
-    background: linear-gradient(rgb(255 255 255 / 0.26), rgb(255 255 255 / 0.1));
-    box-shadow: var(--aech-rim);
-}
+    .countIndicator,
+    .playedIndicator,
+    .mediaSourceIndicator {
+        color: rgb(var(--aech-text));
+    }
 
-/* Artwork */
-.cardBox:not(.visualCardBox) .cardPadder {
-    background-color: #161615;
-}
+    .itemProgressBar,
+    .itemLinearProgress {
+        height: 3px !important;
+        background: rgb(var(--aech-text) / 0.25) !important;
+    }
 
-.cardImageContainer,
-.cardContent,
-.cardPadder,
-.blurhash-canvas,
-.cardOverlayContainer {
-    border-radius: var(--jf-card-borderRadius) !important;
-}
+    .itemLinearProgress > .MuiLinearProgress-bar {
+        background: rgb(var(--aech-accent));
+    }
 
-/* A layer of its own, because an outline would sit under the artwork. */
-.cardScalable::after {
-    content: "";
-    position: absolute;
-    z-index: 2;
-    inset: 0;
-    border: 2px solid rgb(var(--aech-text));
-    border-radius: var(--jf-card-borderRadius);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 160ms;
-}
+    :focus-visible {
+        outline-color: rgb(var(--aech-text));
+    }
 
-.card-hoverable:hover .cardScalable::after,
-.card:focus .cardScalable::after,
-.cardScalable:has(> :focus-visible)::after {
-    opacity: 1;
-}
+    /* Controls that Dark leaves in Jellyfin blue */
+    .mdl-slider-background-lower {
+        background-color: rgb(var(--aech-accent));
+    }
 
-.cardOverlayContainer {
-    background: linear-gradient(transparent 55%, rgb(0 0 0 / 0.75));
-}
+    .mdl-slider-background-flex {
+        background: rgb(var(--aech-text) / 0.28) !important;
+    }
 
-.countIndicator,
-.playedIndicator,
-.mediaSourceIndicator {
-    color: rgb(var(--aech-text));
-}
+    .mdl-slider-background-upper {
+        background: rgb(var(--aech-text) / 0.2);
+    }
 
-.itemProgressBar {
-    height: 3px;
-    background: rgb(var(--aech-text) / 0.25);
-}
+    .checkboxIcon-checked {
+        color: #000;
+    }
 
-:focus-visible {
-    outline-color: rgb(var(--aech-text));
-}
+    .starIcon {
+        color: rgb(var(--aech-accent));
+    }
 
-/* Controls that Dark leaves in Jellyfin blue */
-.mdl-slider-background-lower {
-    background-color: rgb(var(--aech-accent));
-}
+    .mdl-slider {
+        color: rgb(var(--aech-accent));
+    }
 
-.mdl-slider-background-flex {
-    background: rgb(var(--aech-text) / 0.28) !important;
-}
+    .mdl-slider::-webkit-slider-thumb {
+        background: rgb(var(--aech-accent));
+    }
 
-.mdl-slider-background-upper {
-    background: rgb(var(--aech-text) / 0.2);
-}
+    .mdl-slider::-moz-range-thumb {
+        background: rgb(var(--aech-accent));
+    }
 
-.checkboxIcon-checked {
-    color: #000;
-}
+    [class*="defaultCardBackground"] {
+        background-color: #232321;
+    }
 
-.starIcon {
-    color: rgb(var(--aech-accent));
-}
+    .mdl-spinner__layer {
+        border-color: rgb(var(--aech-accent)) !important;
+    }
 
-.mdl-slider {
-    color: rgb(var(--aech-accent));
-}
+    .button-link {
+        color: rgb(var(--aech-text));
+    }
 
-.mdl-slider::-webkit-slider-thumb {
-    background: rgb(var(--aech-accent));
-}
+    .button-link:hover {
+        color: rgb(var(--aech-accent));
+    }
 
-.mdl-slider::-moz-range-thumb {
-    background: rgb(var(--aech-accent));
-}
+    /* Home rows. aech.js adds .aechOpen, .aechWide and .aechFacts. */
+    .homeSectionsContainer .itemsContainer > .card > .cardBox {
+        margin: 0;
+        margin-inline-end: var(--aech-gap);
+    }
 
-[class*="defaultCardBackground"] {
-    background-color: #232321;
-}
+    .homeSectionsContainer .overflowPortraitCard {
+        width: var(--aech-poster);
+        transition: width var(--aech-ease);
+    }
 
-.mdl-spinner__layer {
-    border-color: rgb(var(--aech-accent)) !important;
-}
+    .homeSectionsContainer .cardPadder-overflowPortrait {
+        height: var(--aech-frame);
+        padding: 0;
+    }
 
-.button-link {
-    color: rgb(var(--aech-text));
-}
+    @media (hover: hover) {
+        .homeSectionsContainer .overflowPortraitCard > .cardBox {
+            min-height: calc(var(--aech-frame) + 6rem);
+        }
+    }
 
-.button-link:hover {
-    color: rgb(var(--aech-accent));
-}
-
-/* Home rows. aech.js adds .aechOpen, .aechWide and .aechFacts. */
-.homeSectionsContainer .itemsContainer > .card > .cardBox {
-    margin: 0;
-    margin-inline-end: var(--aech-gap);
-}
-
-.homeSectionsContainer .overflowPortraitCard {
-    width: var(--aech-poster);
-    transition: width var(--aech-ease);
-}
-
-.homeSectionsContainer .cardPadder-overflowPortrait {
-    height: var(--aech-frame);
-    padding: 0;
-}
-
-@media (hover: hover) {
-    .homeSectionsContainer .overflowPortraitCard > .cardBox {
+    .layout-tv .homeSectionsContainer .overflowPortraitCard > .cardBox {
         min-height: calc(var(--aech-frame) + 6rem);
     }
-}
 
-.homeSectionsContainer .aechOpen {
-    width: calc(var(--aech-frame) * 16 / 9 + var(--aech-gap));
-}
-
-.aechWide {
-    position: absolute;
-    inset: 0;
-    border-radius: var(--jf-card-borderRadius);
-    background: center / cover #000;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 240ms;
-}
-
-.aechOpen .aechWide {
-    opacity: 1;
-}
-
-.aechWide::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: linear-gradient(20deg, rgb(0 0 0 / 0.8), transparent 50%);
-}
-
-.aechLogo {
-    position: absolute;
-    z-index: 1;
-    inset-inline-start: 1.25rem;
-    bottom: 1.1rem;
-    max-width: 48%;
-    max-height: 32%;
-    overflow: hidden;
-    white-space: normal;
-    color: rgb(var(--aech-text));
-    font-size: 1.9rem;
-    font-weight: 800;
-    font-stretch: 80%;
-    line-height: 1;
-}
-
-.aechFacts {
-    width: calc(var(--aech-frame) * 16 / 9 - 1rem);
-    padding-top: 0.7rem;
-    color: rgb(var(--aech-text) / 0.7);
-    line-height: 1.4;
-    white-space: normal;
-}
-
-.aechFacts b {
-    display: block;
-    color: rgb(var(--aech-text));
-    font-weight: 650;
-}
-
-.aechFacts p {
-    display: -webkit-box;
-    overflow: hidden;
-    margin: 0.2rem 0 0;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-}
-
-.aechOpen .cardText,
-.card:not(.aechOpen) .aechFacts {
-    display: none;
-}
-
-/* Top 10 rows */
-.aechTop:not(:empty) {
-    margin-bottom: 1.8em;
-}
-
-.aechTop small {
-    margin-inline-start: 0.6em;
-    color: rgb(var(--aech-text) / 0.6);
-    font-size: 0.85rem;
-    font-weight: 400;
-}
-
-.aechRanks {
-    display: flex;
-}
-
-.aechRank {
-    --h: calc(var(--aech-frame) * 0.9);
-    display: flex;
-    flex: none;
-    align-items: flex-end;
-    margin-inline-end: 1rem;
-    outline: none;
-    text-decoration: none;
-}
-
-.aechRank b {
-    margin-inline-end: calc(var(--h) * -0.09);
-    color: #000;
-    font-size: calc(var(--h) * 1.02);
-    font-stretch: 78%;
-    font-weight: 800;
-    letter-spacing: -0.07em;
-    line-height: 0.74;
-    -webkit-text-stroke: 3px rgb(var(--aech-text) / 0.55);
-    transition: -webkit-text-stroke-color 160ms;
-}
-
-.aechRank img {
-    position: relative;
-    width: calc(var(--h) / 1.5);
-    height: var(--h);
-    border-radius: var(--jf-card-borderRadius);
-    background: #161615;
-    object-fit: cover;
-    outline: 2px solid transparent;
-    outline-offset: -2px;
-    transition: outline-color 160ms;
-}
-
-.aechRank:hover b,
-.aechRank:focus-visible b {
-    -webkit-text-stroke-color: rgb(var(--aech-accent));
-}
-
-.aechRank:hover img,
-.aechRank:focus-visible img {
-    outline-color: rgb(var(--aech-text));
-}
-
-/* Details: the artwork is the page */
-html:has(.itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
-    background:
-        linear-gradient(90deg, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.55) 35%, transparent 75%),
-        linear-gradient(rgb(0 0 0 / 0.15) 30%, #000 92%);
-    opacity: 1;
-}
-
-.detailPageWrapperContainer,
-.detailRibbon {
-    background: none !important;
-}
-
-.itemName {
-    color: rgb(var(--aech-text));
-}
-
-.detailButton {
-    aspect-ratio: 1;
-    border-radius: 50%;
-}
-
-.detailButton.btnPlay {
-    background: rgb(var(--aech-text) / 0.85);
-    color: #000;
-}
-
-.detailButton.btnPlay:hover,
-.detailButton.btnPlay:focus-visible {
-    background: rgb(var(--aech-accent));
-    color: #000;
-}
-
-@media (min-width: 62.5em) {
-    .layout-desktop .itemBackdrop {
-        height: 58vh;
+    .homeSectionsContainer .aechOpen {
+        width: calc(var(--aech-frame) * 16 / 9 + var(--aech-gap));
     }
 
-    .layout-desktop .detailImageContainer .card {
+    .aechWide {
         position: absolute;
-        float: none;
-        top: -7.2em;
-        width: 16vw;
-        margin: 0;
+        inset: 0;
+        border-radius: var(--jf-card-borderRadius);
+        background: center / cover #000;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 240ms;
     }
 
-    /* Room for the poster, which no longer takes part in the layout. */
-    .layout-desktop .detailPagePrimaryContainer {
-        min-height: calc(24vw - 5em);
+    .aechOpen .aechWide {
+        opacity: 1;
     }
 
-    .layout-desktop .detailRibbon {
+    .aechWide::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(20deg, rgb(0 0 0 / 0.8), transparent 50%);
+    }
+
+    .aechLogo {
+        position: absolute;
+        z-index: 1;
+        inset-inline-start: 1.25rem;
+        bottom: 1.1rem;
+        max-width: 48%;
+        max-height: 32%;
+        overflow: hidden;
+        white-space: normal;
+        color: rgb(var(--aech-text));
+        font-size: 1.9rem;
+        font-weight: 800;
+        font-stretch: 80%;
+        line-height: 1;
+    }
+
+    .aechFacts {
+        width: calc(var(--aech-frame) * 16 / 9 - 1rem);
+        padding-top: 0.7rem;
+        color: rgb(var(--aech-text) / 0.7);
+        line-height: 1.4;
+        text-align: start;
+        white-space: normal;
+    }
+
+    .aechFacts b {
+        display: block;
+        color: rgb(var(--aech-text));
+        font-weight: 650;
+    }
+
+    .aechFacts p {
+        display: -webkit-box;
+        overflow: hidden;
+        margin: 0.2rem 0 0;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+
+    .aechOpen .cardText,
+    .card:not(.aechOpen) .aechFacts {
+        display: none;
+    }
+
+    /* Top 10 rows */
+    .aechTop:not(:empty) {
+        margin-bottom: 1.8em;
+    }
+
+    .aechTop small {
+        margin-inline-start: 0.6em;
+        color: rgb(var(--aech-text) / 0.6);
+        font-size: 0.85rem;
+        font-weight: 400;
+    }
+
+    .aechRanks {
+        display: flex;
+    }
+
+    .aechRank {
+        --h: calc(var(--aech-frame) * 0.9);
+        display: flex;
+        flex: none;
+        align-items: flex-end;
+        margin-inline-end: 1rem;
+        outline: none;
+        text-decoration: none;
+    }
+
+    .aechRank b {
+        margin-inline-end: calc(var(--h) * -0.09);
+        color: #000;
+        font-size: calc(var(--h) * 1.02);
+        font-stretch: 78%;
+        font-weight: 800;
+        letter-spacing: -0.07em;
+        line-height: 0.74;
+        -webkit-text-stroke: 3px rgb(var(--aech-text) / 0.55);
+        transition: -webkit-text-stroke-color 160ms;
+    }
+
+    .aechRank img {
+        position: relative;
+        width: calc(var(--h) / 1.5);
+        height: var(--h);
+        border-radius: var(--jf-card-borderRadius);
+        background: #161615;
+        object-fit: cover;
+        outline: 2px solid transparent;
+        outline-offset: -2px;
+        transition: outline-color 160ms;
+    }
+
+    .aechRank:hover b,
+    .aechRank:focus-visible b {
+        -webkit-text-stroke-color: rgb(var(--aech-accent));
+    }
+
+    .aechRank:hover img,
+    .aechRank:focus-visible img {
+        outline-color: rgb(var(--aech-text));
+    }
+
+    /* Details: the artwork is the page */
+    html:has(.itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
+        background:
+            linear-gradient(90deg, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.55) 35%, transparent 75%),
+            linear-gradient(rgb(0 0 0 / 0.15) 30%, #000 92%);
+        opacity: 1;
+    }
+
+    .detailPageWrapperContainer,
+    .detailRibbon {
+        background: none !important;
+    }
+
+    .itemName {
+        color: rgb(var(--aech-text));
+    }
+
+    .detailButton {
+        aspect-ratio: 1;
+        border-radius: 99px;
+    }
+
+    .mainDetailButtons {
         flex-wrap: wrap;
-        height: auto;
-    }
-
-    .layout-desktop .detailRibbon > * {
-        flex: 1 0 100%;
-    }
-
-    .layout-desktop .mainDetailButtons {
         gap: 0.5em;
-        justify-content: flex-start;
-        margin: 0.4em 0 0;
     }
 
-    [dir] .layout-desktop .detailRibbon,
-    [dir] .layout-desktop .detailPagePrimaryContent,
-    .layout-desktop [dir] .detailRibbon,
-    .layout-desktop[dir] .detailRibbon,
-    .layout-desktop[dir] .detailPagePrimaryContent {
-        padding-inline-start: 22vw;
+    .detailButton.btnPlay {
+        background: rgb(var(--aech-text) / 0.85);
+        color: #000;
     }
 
-    .layout-desktop .detailLogo {
-        inset: auto;
-        top: calc(58vh - 7.2em - 17vh);
-        inset-inline-start: 22vw;
-        width: 30vw;
-        background-position: left bottom;
+    .detailButton.btnPlay:hover,
+    .detailButton.btnPlay:focus-visible {
+        background: rgb(var(--aech-accent));
+        color: #000;
     }
 
-    /* The logo already says the title; keep the heading for screen readers. */
-    .layout-desktop .detailLogo:not(.hide) ~ * .nameContainer > .itemName:only-child {
-        position: absolute;
-        clip-path: inset(50%);
-    }
-}
+    @media (min-width: 62.5em) {
+        .layout-desktop .itemBackdrop {
+            height: 58vh;
+        }
 
-/* Liquid glass, for controls and menus. Artwork stays artwork. */
-.MuiStack-root:has(> [href="#/"]),
-.MuiAppBar-root .MuiIconButton-root,
-.skinHeader .headerButton,
-.skinHeader .emby-tabs-slider,
-.emby-scrollbuttons-button,
-.alphaPicker,
-.raised,
-.fab,
-.MuiButton-contained:not(.MuiButton-containedPrimary, .MuiButton-containedError),
-.MuiChip-root,
-.detailButton,
-.cardOverlayButtonIcon,
-.countIndicator,
-.playedIndicator,
-.mediaSourceIndicator,
-.osdControls,
-.nowPlayingBar,
-.toast,
-.dialog:not(.dialog-fullscreen, .dialog-fixedSize),
-.MuiPopover-paper,
-.MuiDialog-paper,
-.MuiDrawer-paperAnchorLeft:not(.MuiDrawer-paperAnchorDockedLeft),
-.mainDrawer,
-.MuiSnackbarContent-root {
-    background: linear-gradient(rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.03)) var(--aech-tint) !important;
-    -webkit-backdrop-filter: blur(6px) saturate(1.8);
-    backdrop-filter: var(--aech-lens) blur(3px) saturate(1.8);
-    box-shadow: var(--aech-rim), 0 8px 24px rgb(0 0 0 / 0.3) !important;
-}
+        .layout-desktop .detailImageContainer .card {
+            position: absolute;
+            float: none;
+            top: -7.2em;
+            width: 16vw;
+            margin: 0;
+        }
 
-/* Small, and straight on top of artwork. */
-.cardOverlayButtonIcon,
-.countIndicator,
-.playedIndicator,
-.mediaSourceIndicator {
-    --aech-tint: rgb(12 12 11 / 0.66);
-}
+        /* Room for the poster, which no longer takes part in the layout. */
+        .layout-desktop .detailPagePrimaryContainer {
+            min-height: calc(24vw - 5em);
+        }
 
-/* Words sit on these, so they are darker and blur more. */
-.nowPlayingBar,
-.osdControls,
-.toast,
-.dialog,
-.MuiPopover-paper,
-.MuiDialog-paper,
-.MuiDrawer-paperAnchorLeft:not(.MuiDrawer-paperAnchorDockedLeft),
-.mainDrawer,
-.MuiSnackbarContent-root {
-    --aech-tint: rgb(18 18 17 / 0.72);
-    border-radius: 22px !important;
-    -webkit-backdrop-filter: blur(22px) saturate(1.8) !important;
-    backdrop-filter: var(--aech-lens) blur(18px) saturate(1.8) !important;
-}
+        .layout-desktop .detailRibbon {
+            flex-wrap: wrap;
+            height: auto;
+        }
 
-.dialog-fullscreen,
-.dialog-fixedSize {
-    border-radius: 0 !important;
-}
+        .layout-desktop .detailRibbon > * {
+            flex: 1 0 100%;
+        }
 
-/* Accent buttons are tinted glass. */
-.button-submit,
-.MuiButton-containedPrimary,
-.MuiButton-containedError {
-    background-image: linear-gradient(rgb(255 255 255 / 0.3), transparent 55%) !important;
-    box-shadow: var(--aech-rim), 0 8px 24px rgb(0 0 0 / 0.3) !important;
-}
+        .layout-desktop .mainDetailButtons {
+            justify-content: flex-start;
+            margin: 0.4em 0 0;
+        }
 
-.button-submit {
-    background-color: rgb(var(--aech-accent)) !important;
-}
+        [dir] .layout-desktop .detailRibbon,
+        [dir] .layout-desktop .detailPagePrimaryContent,
+        .layout-desktop [dir] .detailRibbon,
+        .layout-desktop[dir] .detailRibbon,
+        .layout-desktop[dir] .detailPagePrimaryContent {
+            padding-inline-start: 22vw;
+        }
 
-.detailButton.btnPlay {
-    background: linear-gradient(#fff, transparent) rgb(var(--aech-text) / 0.8) !important;
-}
-
-.detailButton.btnPlay:hover,
-.detailButton.btnPlay:focus-visible {
-    background: linear-gradient(rgb(255 255 255 / 0.4), transparent) rgb(var(--aech-accent)) !important;
-}
-
-.raised,
-.MuiButton-contained:not(.MuiButtonGroup-grouped),
-.alphaPicker,
-.skinHeader .emby-tabs-slider,
-.MuiStack-root:has(> [href="#/"]) {
-    border-radius: 99px;
-}
-
-.MuiButtonGroup-contained,
-.MuiButtonGroup-firstButton {
-    border-start-start-radius: 99px;
-    border-end-start-radius: 99px;
-}
-
-.MuiButtonGroup-contained,
-.MuiButtonGroup-lastButton {
-    border-start-end-radius: 99px;
-    border-end-end-radius: 99px;
-}
-
-.MuiStack-root:has(> [href="#/"]) {
-    position: relative;
-    padding: 4px;
-}
-
-.skinHeader .emby-tabs-slider {
-    display: inline-block;
-    padding: 4px;
-}
-
-.MuiAppBar-root .MuiIconButton-root,
-.skinHeader .headerButton {
-    margin-inline-start: 0.4rem;
-}
-
-.MuiAppBar-root .MuiToolbar-root {
-    padding-block: 0.5rem;
-}
-
-.emby-scrollbuttons {
-    padding-top: 0.2em;
-}
-
-/* Fields */
-.emby-input,
-.emby-textarea,
-.emby-select-withcolor:not(.detailTrackSelect),
-.MuiFilledInput-root {
-    border: 0 !important;
-    border-radius: 14px !important;
-    background: rgb(255 255 255 / 0.07) !important;
-    box-shadow: var(--aech-rim);
-}
-
-.MuiFilledInput-root::before,
-.MuiFilledInput-root::after {
-    display: none;
-}
-
-.emby-input:focus,
-.emby-textarea:focus,
-.emby-select-withcolor:focus,
-.MuiFilledInput-root.Mui-focused {
-    box-shadow: 0 0 0 2px rgb(var(--aech-text)) !important;
-}
-
-/* Menus */
-.actionSheetMenuItem,
-.MuiMenuItem-root {
-    margin-inline: 0.4rem !important;
-    border-radius: 14px !important;
-}
-
-/* The player and music bars float */
-.videoOsdBottom {
-    padding-inline: 1.5rem;
-    will-change: auto; /* it would hide the video from the glass */
-}
-
-.osdControls {
-    padding: 0.75rem 1.25rem;
-}
-
-.appfooter {
-    background: none;
-}
-
-.nowPlayingBar {
-    margin: 0 1rem 1rem;
-}
-
-.nowPlayingBar-hidden {
-    transform: translateY(calc(100% + 1.5rem));
-}
-
-/* Login. Behind it is Jellyfin's splash screen artwork if the server has that on, otherwise a projector beam. */
-html:has(:is(#loginPage, #forgotPasswordPage):not(.hide)) .MuiStack-root:has(> [href="#/"]),
-html:has(:is(#loginPage, #forgotPasswordPage):not(.hide)) .pageTitleWithDefaultLogo {
-    visibility: hidden;
-}
-
-html:has(:is(#loginPage, #forgotPasswordPage):not(.hide)) .backgroundContainer {
-    opacity: 1;
-    background:
-        linear-gradient(transparent 35%, #000 95%),
-        conic-gradient(from 152deg at 50% -9rem, transparent, rgb(var(--aech-text) / 0.2) 22deg 34deg, transparent 56deg) #000;
-}
-
-html:has(:is(#loginPage, #forgotPasswordPage):not(.hide)) .backgroundContainer.withBackdrop {
-    background: radial-gradient(rgb(0 0 0 / 0.93) 30%, rgb(0 0 0 / 0.5) 85%);
-}
-
-:is(#loginPage, #forgotPasswordPage):not(.hide) {
-    position: fixed;
-    inset: 0;
-    display: flex;
-    overflow: auto;
-    padding: 2rem 0 !important;
-}
-
-:is(#loginPage, #forgotPasswordPage) > div {
-    width: 100%;
-    margin: auto;
-    padding-bottom: 0 !important;
-}
-
-:is(#loginPage, #forgotPasswordPage) > div::before {
-    content: "";
-    display: block;
-    height: 4.5rem;
-    margin-bottom: 1.5rem;
-    background: url("logo.svg") center / contain no-repeat;
-}
-
-:is(#loginPage, #forgotPasswordPage) h1 {
-    margin: 0 0 1.5rem !important;
-    color: rgb(var(--aech-text));
-    font-size: 1.6rem;
-    font-weight: 650;
-}
-
-#divUsers {
-    justify-content: center;
-    gap: 1.25rem;
-    max-width: 52rem;
-    margin: 0 auto 2.5rem;
-}
-
-#divUsers > .card {
-    width: clamp(5.5rem, 24vw, 8.5rem);
-    padding: 0;
-    transition: opacity var(--aech-ease);
-}
-
-#divUsers .cardBox {
-    margin: 0;
-    padding: 0 !important;
-}
-
-#divUsers .cardScalable,
-#divUsers .cardScalable::after {
-    border-radius: 50%;
-}
-
-#divUsers .cardScalable {
-    overflow: hidden;
-}
-
-#divUsers .cardImage {
-    background: linear-gradient(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.05)) #1a1a19;
-}
-
-#divUsers .cardText {
-    padding-top: 0.75rem;
-    font-size: 1.05rem;
-    font-weight: 550;
-    text-align: center !important;
-}
-
-#divUsers:has(> :is(:hover, :focus-visible)) > :not(:hover, :focus-visible) {
-    opacity: 0.55;
-}
-
-#divUsers > :is(:hover, :focus-visible) .cardScalable::after {
-    border-width: 3px;
-    opacity: 1;
-}
-
-:is(#loginPage, #forgotPasswordPage) form {
-    box-sizing: border-box;
-    width: min(24rem, 100%);
-    max-width: none;
-    margin-bottom: 1.25rem !important;
-    padding: 1.75rem;
-    border-radius: 28px;
-    background: linear-gradient(rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.02)) rgb(18 18 17 / 0.6);
-    -webkit-backdrop-filter: blur(22px) saturate(1.8);
-    backdrop-filter: var(--aech-lens) blur(18px) saturate(1.8);
-    box-shadow: var(--aech-rim), 0 24px 80px rgb(0 0 0 / 0.5);
-}
-
-:is(#loginPage, #forgotPasswordPage) .emby-input {
-    padding: 0.8rem 1rem;
-}
-
-#loginPage .button-submit {
-    padding-block: 1rem;
-}
-
-/* Everything but signing in steps back to a quiet link. */
-#loginPage .readOnlyContent {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    max-width: none;
-    text-shadow: 0 0 2px #000, 0 0 10px #000;
-}
-
-#loginPage .loginDisclaimerContainer {
-    width: 100%;
-    margin-top: 1rem;
-}
-
-#loginPage .raised:not(.button-submit) {
-    width: auto;
-    margin: 0 auto;
-    background: none !important;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    box-shadow: none !important;
-    color: rgb(var(--aech-text) / 0.85);
-}
-
-#loginPage .readOnlyContent > .raised {
-    margin: 0;
-}
-
-#loginPage .raised:not(.button-submit):is(:hover, :focus-visible) {
-    color: #fff;
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
-}
-
-/* Glass gives a little when pressed */
-.raised,
-.detailButton,
-.cardOverlayButtonIcon,
-.MuiButton-contained,
-.MuiAppBar-root .MuiIconButton-root {
-    transition: transform 260ms cubic-bezier(0.3, 1.6, 0.5, 1);
-}
-
-.raised:active,
-.detailButton:active,
-.cardOverlayButton:active > .cardOverlayButtonIcon,
-.MuiButton-contained:active,
-.MuiAppBar-root .MuiIconButton-root:active {
-    transform: scale(0.92);
-}
-
-@media (prefers-reduced-transparency: reduce) {
-    :root {
-        --aech-tint: #1c1c1a !important;
+        .layout-desktop .detailLogo {
+            inset: auto;
+            top: calc(58vh - 7.2em - 17vh);
+            inset-inline-start: 22vw;
+            width: 30vw;
+            background-position: left bottom;
+        }
     }
 
+    /* From this width Jellyfin shows the logo, which already says the title. Keep the heading for screen readers. */
+    @media (min-width: 68.8em) {
+        .layout-desktop .detailLogo:not(.hide) ~ * .nameContainer > .itemName:only-child {
+            position: absolute;
+            clip-path: inset(50%);
+        }
+    }
+
+    /* Liquid glass, for controls and menus. Artwork stays artwork. */
+    .MuiAppBar-root .MuiIconButton-root,
+    .skinHeader .headerButton,
+    .skinHeader .emby-tabs-slider,
+    .emby-scrollbuttons-button,
+    .alphaPicker,
+    .raised,
+    .fab,
+    .MuiButton-contained:not(.MuiButton-containedPrimary):not(.MuiButton-containedError),
+    .MuiChip-root,
+    .detailButton,
+    .cardOverlayButtonIcon,
+    .countIndicator,
+    .playedIndicator,
+    .mediaSourceIndicator,
+    .osdControls,
+    .nowPlayingBar,
+    .toast,
+    .dialog:not(.dialog-fullscreen):not(.dialog-fixedSize),
+    .MuiPopover-paper,
+    .MuiDialog-paper,
+    .MuiDrawer-paperAnchorLeft:not(.MuiDrawer-paperAnchorDockedLeft),
+    .mainDrawer,
+    .MuiSnackbarContent-root {
+        background: linear-gradient(rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.03)) var(--aech-tint) !important;
+        -webkit-backdrop-filter: blur(6px) saturate(1.8);
+        backdrop-filter: var(--aech-lens) blur(3px) saturate(1.8);
+        box-shadow: var(--aech-rim), 0 8px 24px rgb(0 0 0 / 0.3) !important;
+    }
+
+    /* :has() stays out of longer lists: a browser that lacks it drops the whole list. */
+    .MuiStack-root:has(> [href="#/"]) {
+        position: relative;
+        padding: 4px;
+        border-radius: 99px;
+        background: linear-gradient(rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.03)) var(--aech-tint);
+        -webkit-backdrop-filter: blur(6px) saturate(1.8);
+        backdrop-filter: var(--aech-lens) blur(3px) saturate(1.8);
+        box-shadow: var(--aech-rim), 0 8px 24px rgb(0 0 0 / 0.3);
+    }
+
+    /* Small, and straight on top of artwork. */
+    .cardOverlayButtonIcon,
+    .countIndicator,
+    .playedIndicator,
+    .mediaSourceIndicator {
+        --aech-tint: rgb(12 12 11 / 0.66);
+    }
+
+    /* Words sit on these, so they are darker and blur more. */
     .nowPlayingBar,
     .osdControls,
     .toast,
     .dialog,
     .MuiPopover-paper,
     .MuiDialog-paper,
+    .MuiDrawer-paperAnchorLeft:not(.MuiDrawer-paperAnchorDockedLeft),
+    .mainDrawer,
     .MuiSnackbarContent-root {
-        --aech-tint: #1c1c1a;
+        --aech-tint: rgb(18 18 17 / 0.72);
+        border-radius: 22px !important;
+        -webkit-backdrop-filter: blur(22px) saturate(1.8) !important;
+        backdrop-filter: var(--aech-lens) blur(18px) saturate(1.8) !important;
     }
-}
 
-@media (prefers-reduced-motion: reduce) {
-    .MuiStack-root:has(> [href="#/"])::before,
-    .homeSectionsContainer .overflowPortraitCard,
-    .aechWide {
-        transition: none;
+    .dialog-fullscreen,
+    .dialog-fixedSize {
+        border-radius: 0 !important;
+    }
+
+    /* Accent buttons are tinted glass. */
+    .button-submit,
+    .MuiButton-containedPrimary,
+    .MuiButton-containedError {
+        background-image: linear-gradient(rgb(255 255 255 / 0.3), transparent 55%) !important;
+        box-shadow: var(--aech-rim), 0 8px 24px rgb(0 0 0 / 0.3) !important;
+    }
+
+    .button-submit {
+        background-color: rgb(var(--aech-accent)) !important;
+    }
+
+    .detailButton.btnPlay {
+        background: linear-gradient(#fff, transparent) rgb(var(--aech-text) / 0.8) !important;
+    }
+
+    .detailButton.btnPlay:hover,
+    .detailButton.btnPlay:focus-visible {
+        background: linear-gradient(rgb(255 255 255 / 0.4), transparent) rgb(var(--aech-accent)) !important;
+    }
+
+    .raised,
+    .MuiButton-contained:not(.MuiButtonGroup-grouped),
+    .alphaPicker,
+    .skinHeader .emby-tabs-slider {
+        border-radius: 99px;
+    }
+
+    .MuiButtonGroup-contained,
+    .MuiButtonGroup-firstButton {
+        border-start-start-radius: 99px;
+        border-end-start-radius: 99px;
+    }
+
+    .MuiButtonGroup-contained,
+    .MuiButtonGroup-lastButton {
+        border-start-end-radius: 99px;
+        border-end-end-radius: 99px;
+    }
+
+    .skinHeader .emby-tabs-slider {
+        display: inline-block;
+        padding: 4px;
+    }
+
+    .MuiAppBar-root .MuiIconButton-root {
+        margin-inline-start: 0.4rem;
+    }
+
+    /* The older header has no room to spare on a phone. */
+    @media (min-width: 40em) {
+        .skinHeader .headerButton {
+            margin-inline-start: 0.4rem;
+        }
+    }
+
+    /* Jellyfin pulls the tabs up beside the buttons by the height of its own, taller tabs. */
+    @media (min-width: 100em) {
+        .skinHeader .headerTabs {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            width: fit-content;
+            margin: auto;
+        }
+    }
+
+    .MuiAppBar-root .MuiToolbar-root {
+        padding-block: 0.5rem;
+    }
+
+    /* A row's title and its arrows share one strip, so they line up and stay clear of the artwork. */
+    .emby-scroller-container > .sectionTitle-cards,
+    .emby-scroller-container > .sectionTitleContainer-cards {
+        display: flex;
+        flex-wrap: wrap;
+        align-content: center;
+        align-items: baseline;
+        box-sizing: border-box;
+        min-height: 3.6rem;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    .layout-desktop .emby-scroller-container > .sectionTitle-cards,
+    .layout-desktop .emby-scroller-container > .sectionTitleContainer-cards {
+        padding-inline-end: 9rem;
+    }
+
+    .emby-scroller-container > .sectionTitleContainer-cards .sectionTitle,
+    .emby-scroller-container > .sectionTitleContainer-cards .material-icons {
+        margin-bottom: 0;
+    }
+
+    .emby-scrollbuttons {
+        height: 3.6rem;
+        padding-top: 0;
+    }
+
+    /* Fields */
+    .emby-input,
+    .emby-textarea,
+    .emby-select-withcolor:not(.detailTrackSelect),
+    .MuiFilledInput-root {
+        border: 0 !important;
+        border-radius: 14px !important;
+        background: rgb(255 255 255 / 0.07) !important;
+        box-shadow: var(--aech-rim);
+    }
+
+    .MuiFilledInput-root::before,
+    .MuiFilledInput-root::after {
+        display: none;
+    }
+
+    .emby-input:focus,
+    .emby-textarea:focus,
+    .emby-select-withcolor:focus,
+    .MuiFilledInput-root.Mui-focused {
+        box-shadow: 0 0 0 2px rgb(var(--aech-text)) !important;
+    }
+
+    /* Menus */
+    .actionSheetMenuItem,
+    .MuiMenuItem-root {
+        margin-inline: 0.4rem !important;
+        border-radius: 14px !important;
+    }
+
+    /* The player and music bars float */
+    .videoOsdBottom {
+        padding-inline: 1.5rem;
+        will-change: auto; /* it would hide the video from the glass */
+    }
+
+    .osdControls {
+        padding: 0.75rem 1.25rem;
+    }
+
+    .appfooter {
+        background: none;
+    }
+
+    .nowPlayingBar {
+        margin: 0 1rem 1rem;
+    }
+
+    .nowPlayingBar-hidden {
+        transform: translateY(calc(100% + 1.5rem));
+    }
+
+    /* Login. Behind it is Jellyfin's splash screen artwork if the server has that on, otherwise a projector beam. */
+    html:has(#loginPage:not(.hide), #forgotPasswordPage:not(.hide)) .MuiStack-root:has(> [href="#/"]),
+    html:has(#loginPage:not(.hide), #forgotPasswordPage:not(.hide)) .pageTitleWithDefaultLogo {
+        visibility: hidden;
+    }
+
+    html:has(#loginPage:not(.hide), #forgotPasswordPage:not(.hide)) .backgroundContainer {
+        opacity: 1;
+        background:
+            linear-gradient(transparent 35%, #000 95%),
+            conic-gradient(from 152deg at 50% -9rem, transparent, rgb(var(--aech-text) / 0.2) 22deg 34deg, transparent 56deg) #000;
+    }
+
+    html:has(#loginPage:not(.hide), #forgotPasswordPage:not(.hide)) .backgroundContainer.withBackdrop {
+        background: radial-gradient(rgb(0 0 0 / 0.93) 30%, rgb(0 0 0 / 0.5) 85%);
+    }
+
+    #loginPage:not(.hide),
+    #forgotPasswordPage:not(.hide) {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        overflow: auto;
+        padding: 2rem 0 !important;
+    }
+
+    #loginPage > div,
+    #forgotPasswordPage > div {
+        width: 100%;
+        margin: auto;
+        padding-bottom: 0 !important;
+    }
+
+    #loginPage > div::before,
+    #forgotPasswordPage > div::before {
+        content: "";
+        display: block;
+        height: 4.5rem;
+        margin-bottom: 1.5rem;
+        background: url("logo.svg") center / contain no-repeat;
+    }
+
+    #loginPage h1,
+    #forgotPasswordPage h1 {
+        margin: 0 0 1.5rem !important;
+        color: rgb(var(--aech-text));
+        font-size: 1.6rem;
+        font-weight: 650;
+    }
+
+    #divUsers {
+        justify-content: center;
+        gap: 1.25rem;
+        max-width: 52rem;
+        margin: 0 auto 2.5rem;
+    }
+
+    #divUsers > .card {
+        width: clamp(5.5rem, 24vw, 8.5rem);
+        padding: 0;
+        transition: opacity var(--aech-ease);
+    }
+
+    #divUsers .cardBox {
+        margin: 0;
+        padding: 0 !important;
+    }
+
+    #divUsers .cardScalable,
+    #divUsers .cardScalable::after {
+        border-radius: 50%;
+    }
+
+    #divUsers .cardScalable {
+        overflow: hidden;
+    }
+
+    #divUsers .cardImage {
+        background: linear-gradient(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.05)) #1a1a19;
+    }
+
+    #divUsers .cardText {
+        padding-top: 0.75rem;
+        font-size: 1.05rem;
+        font-weight: 550;
+        text-align: center !important;
+    }
+
+    #divUsers:has(> :hover, > :focus-visible) > :not(:hover):not(:focus-visible) {
+        opacity: 0.55;
+    }
+
+    #divUsers > :hover .cardScalable::after,
+    #divUsers > :focus .cardScalable::after {
+        border-width: 3px;
+        opacity: 1;
+    }
+
+    #loginPage form,
+    #forgotPasswordPage form {
+        box-sizing: border-box;
+        width: min(24rem, 100%);
+        max-width: none;
+        margin-bottom: 1.25rem !important;
+        padding: 1.75rem;
+        border-radius: 28px;
+        background: linear-gradient(rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.02)) rgb(18 18 17 / 0.6);
+        -webkit-backdrop-filter: blur(22px) saturate(1.8);
+        backdrop-filter: var(--aech-lens) blur(18px) saturate(1.8);
+        box-shadow: var(--aech-rim), 0 24px 80px rgb(0 0 0 / 0.5);
+    }
+
+    #loginPage .emby-input,
+    #forgotPasswordPage .emby-input {
+        padding: 0.8rem 1rem;
+    }
+
+    #loginPage .button-submit {
+        padding-block: 1rem;
+    }
+
+    /* Everything but signing in steps back to a quiet link. */
+    #loginPage .readOnlyContent {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        max-width: none;
+        text-shadow: 0 0 2px #000, 0 0 10px #000;
+    }
+
+    #loginPage .loginDisclaimerContainer {
+        width: 100%;
+        margin-top: 1rem;
+    }
+
+    #loginPage .raised:not(.button-submit) {
+        width: auto;
+        margin: 0 auto;
+        background: none !important;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        box-shadow: none !important;
+        color: rgb(var(--aech-text) / 0.85);
+    }
+
+    #loginPage .readOnlyContent > .raised {
+        margin: 0;
+    }
+
+    #loginPage .raised:not(.button-submit):hover,
+    #loginPage .raised:not(.button-submit):focus-visible {
+        color: #fff;
+        text-decoration: underline;
+        text-underline-offset: 0.3em;
+    }
+
+    /* Glass gives a little when pressed */
+    .raised,
+    .detailButton,
+    .cardOverlayButtonIcon,
+    .MuiButton-contained,
+    .MuiAppBar-root .MuiIconButton-root {
+        transition: transform 260ms cubic-bezier(0.3, 1.6, 0.5, 1);
+    }
+
+    .raised:active,
+    .detailButton:active,
+    .cardOverlayButton:active > .cardOverlayButtonIcon,
+    .MuiButton-contained:active,
+    .MuiAppBar-root .MuiIconButton-root:active {
+        transform: scale(0.92);
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+        :root {
+            --aech-tint: #1c1c1a !important;
+        }
+
+        .nowPlayingBar,
+        .osdControls,
+        .toast,
+        .dialog,
+        .MuiPopover-paper,
+        .MuiDialog-paper,
+        .MuiSnackbarContent-root {
+            --aech-tint: #1c1c1a;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .MuiStack-root:has(> [href="#/"])::before {
+            transition: none;
+        }
+
+        .homeSectionsContainer .overflowPortraitCard,
+        .aechWide {
+            transition: none;
+        }
+    }
+
+    /* On a TV the frame marks the focused card. Growing it as well would cover the row's title. */
+    .layout-tv .card:focus > .cardBox {
+        transform: none !important;
+    }
+
+    .layout-tv .cardScalable::after {
+        border-width: 4px;
+    }
+
+    /* TV chips are too slow to blur what is behind an element, so there the glass is nearly solid. */
+    .layout-tv,
+    .layout-tv * {
+        --aech-tint: rgb(28 28 26 / 0.94) !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
     }
 }

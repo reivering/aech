@@ -66,7 +66,7 @@ done
 - Hard-refresh Jellyfin: Ctrl+Shift+R, or Cmd+Shift+R on a Mac. The page should be black, with a white "H" logo.
 - Anyone who saved another theme keeps it. They can switch in **Settings > Display > Theme**. The dashboard has its own setting on the same page.
 - Run `./install.sh` again after every Jellyfin update, and any other time the container is recreated. Give them the full command, with the folder and container name filled in.
-- Android TV and other apps that draw their own screens do not change.
+- Android TV, Roku and Samsung TV apps do not change, because they do not use the server's web files. TVs with a browser older than Chrome 87 show Jellyfin's Dark theme.
 
 ## Optional: posters on the login page
 
