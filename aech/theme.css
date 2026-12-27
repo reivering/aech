@@ -1,0 +1,454 @@
+/* Aech for Jellyfin. Builds on the bundled Dark theme, so new Jellyfin screens keep working. */
+@import url("../dark/theme.css");
+
+@font-face {
+    font-family: Archivo;
+    src: url("archivo.woff2") format("woff2");
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-display: swap;
+}
+
+:root {
+    /* Change these from Dashboard > Branding > Custom CSS. */
+    --aech-accent: 255 139 43;
+    --aech-poster: clamp(8.75rem, 15vw, 19rem);
+
+    --aech-text: 244 240 232;
+    --aech-gap: 0.75rem;
+    --aech-ease: 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    --aech-frame: calc((var(--aech-poster) - var(--aech-gap)) * 1.5);
+
+    --jf-card-borderRadius: 4px;
+    --jf-palette-primary-main: rgb(var(--aech-accent));
+    --jf-palette-primary-mainChannel: var(--aech-accent);
+    --jf-palette-primary-light: rgb(var(--aech-accent));
+    --jf-palette-primary-dark: color-mix(in srgb, rgb(var(--aech-accent)) 80%, #000);
+    --jf-palette-primary-contrastText: #000;
+    --jf-palette-secondary-main: rgb(var(--aech-accent));
+    --jf-palette-secondary-mainChannel: var(--aech-accent);
+    --jf-palette-secondary-contrastText: #000;
+    --jf-palette-starIcon-main: rgb(var(--aech-accent));
+    --jf-palette-background-default: #000;
+    --jf-palette-background-defaultChannel: 0 0 0;
+    --jf-palette-background-paper: #111110;
+    --jf-palette-background-paperChannel: 17 17 16;
+    --jf-palette-AppBar-defaultBg: #000;
+    --jf-palette-AppBar-transparentBg: transparent;
+    --jf-palette-text-primary: rgb(var(--aech-text));
+    --jf-palette-text-primaryChannel: var(--aech-text);
+    --jf-palette-text-secondary: rgb(var(--aech-text) / 0.66);
+    --jf-palette-text-secondaryChannel: var(--aech-text);
+    --jf-palette-divider: rgb(var(--aech-text) / 0.12);
+    --jf-palette-Button-inheritContainedBg: #232321;
+    --jf-palette-Button-inheritContainedHoverBg: #353532;
+    --jf-palette-SnackbarContent-bg: #232321;
+    --jf-palette-info-main: #6b6963;
+}
+
+/* Type */
+html,
+[class*="Mui"]:not(.MuiIcon-root, .MuiSvgIcon-root) {
+    font-family: Archivo, "Noto Sans", sans-serif;
+}
+
+* {
+    scrollbar-color: #3a3a37 transparent;
+}
+
+.sectionTitle {
+    color: var(--jf-palette-text-primary);
+    font-size: 1.3rem;
+    font-weight: 650;
+}
+
+.cardTextCentered,
+.cardTextCentered > .textActionButton {
+    text-align: start !important;
+}
+
+.cardText-first {
+    padding-top: 0.6em;
+    font-weight: 550;
+}
+
+/* Header: a pill menu that the page fades under */
+.MuiAppBar-root,
+.skinHeader {
+    background: linear-gradient(#000 25%, rgb(0 0 0 / 0.75) 60%, transparent) !important;
+    box-shadow: none !important;
+}
+
+.MuiStack-root:has(> [href="#/"]) > .MuiButton-text {
+    padding: 0.45em 1.1em;
+    border-radius: 99px;
+    color: rgb(var(--aech-text) / 0.8);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.MuiStack-root:has(> [href="#/"]) > .MuiButton-text:hover {
+    background: rgb(var(--aech-text) / 0.1);
+    color: rgb(var(--aech-text));
+}
+
+.MuiStack-root:has(> [href="#/"]) > .MuiButton-textPrimary,
+html:has(#indexPage:not(.hide) #homeTab.is-active) .MuiStack-root:has(> [href="#/"]) > [href="#/"] {
+    background: rgb(var(--aech-text) / 0.18);
+    color: rgb(var(--aech-text));
+}
+
+.MuiStack-root:has(> [href="#/"]) > .MuiButton-sizeMedium > .MuiButton-startIcon {
+    display: none;
+}
+
+@media (min-width: 900px) {
+    /* Equal spacers on both sides keep the menu centred and let it give way when it runs out of room. */
+    .MuiToolbar-root:has(> .MuiStack-root > [href="#/"])::before {
+        content: "";
+        flex: 1 1 2.75rem;
+    }
+
+    .MuiStack-root:has(> [href="#/"]) + .MuiBox-root {
+        flex: 1 1 0;
+    }
+}
+
+.MuiAppBar-root .MuiAvatar-root {
+    background: rgb(var(--aech-text) / 0.18);
+    color: rgb(var(--aech-text));
+}
+
+.emby-tab-button {
+    padding: 0.5em 1.1em;
+    border-radius: 99px;
+    font-weight: 600;
+}
+
+.emby-tab-button-active {
+    background: rgb(var(--aech-text) / 0.18);
+}
+
+/* Artwork */
+.cardBox:not(.visualCardBox) .cardPadder {
+    background-color: #161615;
+}
+
+.cardImageContainer,
+.cardContent,
+.cardPadder,
+.blurhash-canvas,
+.cardOverlayContainer {
+    border-radius: var(--jf-card-borderRadius) !important;
+}
+
+.cardScalable {
+    border-radius: var(--jf-card-borderRadius);
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+    transition: outline-color 160ms;
+}
+
+.card-hoverable:hover .cardScalable,
+.card:focus .cardScalable,
+.cardScalable:has(> :focus-visible) {
+    outline-color: rgb(var(--aech-text));
+}
+
+.cardOverlayContainer {
+    background: linear-gradient(transparent 55%, rgb(0 0 0 / 0.75));
+}
+
+.countIndicator,
+.playedIndicator,
+.mediaSourceIndicator {
+    background: rgb(0 0 0 / 0.75);
+    color: rgb(var(--aech-text));
+}
+
+.itemProgressBar {
+    height: 3px;
+    background: rgb(var(--aech-text) / 0.25);
+}
+
+:focus-visible {
+    outline-color: rgb(var(--aech-text));
+}
+
+/* Controls that Dark leaves in Jellyfin blue */
+.mdl-slider-background-lower {
+    background-color: rgb(var(--aech-accent));
+}
+
+.mdl-slider {
+    color: rgb(var(--aech-accent));
+}
+
+.mdl-slider::-webkit-slider-thumb {
+    background: rgb(var(--aech-accent));
+}
+
+.mdl-slider::-moz-range-thumb {
+    background: rgb(var(--aech-accent));
+}
+
+[class*="defaultCardBackground"] {
+    background-color: #232321;
+}
+
+.mdl-spinner__layer {
+    border-color: rgb(var(--aech-accent)) !important;
+}
+
+.button-link {
+    color: rgb(var(--aech-text));
+}
+
+.button-link:hover {
+    color: rgb(var(--aech-accent));
+}
+
+/* Home rows. aech.js adds .aechOpen, .aechWide and .aechFacts. */
+.homeSectionsContainer .itemsContainer > .card > .cardBox {
+    margin: 0;
+    margin-inline-end: var(--aech-gap);
+}
+
+.homeSectionsContainer .overflowPortraitCard {
+    width: var(--aech-poster);
+    transition: width var(--aech-ease);
+}
+
+.homeSectionsContainer .cardPadder-overflowPortrait {
+    height: var(--aech-frame);
+    padding: 0;
+}
+
+@media (hover: hover) {
+    .homeSectionsContainer .overflowPortraitCard > .cardBox {
+        min-height: calc(var(--aech-frame) + 6rem);
+    }
+}
+
+.homeSectionsContainer .aechOpen {
+    width: calc(var(--aech-frame) * 16 / 9 + var(--aech-gap));
+}
+
+.aechWide {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--jf-card-borderRadius);
+    background: center / cover #000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 240ms;
+}
+
+.aechOpen .aechWide {
+    opacity: 1;
+}
+
+.aechWide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(20deg, rgb(0 0 0 / 0.8), transparent 50%);
+}
+
+.aechLogo {
+    position: absolute;
+    z-index: 1;
+    left: 1.25rem;
+    bottom: 1.1rem;
+    max-width: 48%;
+    max-height: 32%;
+    color: rgb(var(--aech-text));
+    font-size: 1.9rem;
+    font-weight: 800;
+    font-stretch: 80%;
+    line-height: 1;
+}
+
+.aechFacts {
+    width: calc(var(--aech-frame) * 16 / 9 - 1rem);
+    padding-top: 0.7rem;
+    color: rgb(var(--aech-text) / 0.7);
+    line-height: 1.4;
+    white-space: normal;
+}
+
+.aechFacts b {
+    display: block;
+    color: rgb(var(--aech-text));
+    font-weight: 650;
+}
+
+.aechFacts p {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0.2rem 0 0;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.aechOpen .cardText,
+.card:not(.aechOpen) .aechFacts {
+    display: none;
+}
+
+/* Top 10 rows */
+.aechTop {
+    margin-bottom: 1.8em;
+}
+
+.aechTop small {
+    margin-inline-start: 0.6em;
+    color: rgb(var(--aech-text) / 0.6);
+    font-size: 0.85rem;
+    font-weight: 400;
+}
+
+.aechRanks {
+    display: flex;
+}
+
+.aechRank {
+    --h: calc(var(--aech-frame) * 0.9);
+    display: flex;
+    flex: none;
+    align-items: flex-end;
+    margin-inline-end: 1rem;
+    outline: none;
+    text-decoration: none;
+}
+
+.aechRank b {
+    margin-inline-end: calc(var(--h) * -0.09);
+    color: #000;
+    font-size: calc(var(--h) * 1.02);
+    font-stretch: 78%;
+    font-weight: 800;
+    letter-spacing: -0.07em;
+    line-height: 0.74;
+    -webkit-text-stroke: 3px rgb(var(--aech-text) / 0.55);
+    transition: -webkit-text-stroke-color 160ms;
+}
+
+.aechRank img {
+    position: relative;
+    width: calc(var(--h) / 1.5);
+    height: var(--h);
+    border-radius: var(--jf-card-borderRadius);
+    background: #161615;
+    object-fit: cover;
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+    transition: outline-color 160ms;
+}
+
+.aechRank:hover b,
+.aechRank:focus-visible b {
+    -webkit-text-stroke-color: rgb(var(--aech-accent));
+}
+
+.aechRank:hover img,
+.aechRank:focus-visible img {
+    outline-color: rgb(var(--aech-text));
+}
+
+/* Details: the artwork is the page */
+html:has(.itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
+    background:
+        linear-gradient(90deg, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.55) 35%, transparent 75%),
+        linear-gradient(rgb(0 0 0 / 0.15) 30%, #000 92%);
+    opacity: 1;
+}
+
+.detailPageWrapperContainer,
+.detailRibbon {
+    background: none !important;
+}
+
+.itemName {
+    color: rgb(var(--aech-text));
+}
+
+.detailButton {
+    aspect-ratio: 1;
+    border-radius: 50%;
+}
+
+.detailButton.btnPlay {
+    background: rgb(var(--aech-text));
+    color: #000;
+}
+
+.detailButton.btnPlay:hover,
+.detailButton.btnPlay:focus-visible {
+    background: rgb(var(--aech-accent));
+    color: #000;
+}
+
+@media (min-width: 62.5em) {
+    .layout-desktop .itemBackdrop {
+        height: 58vh;
+    }
+
+    .layout-desktop .detailImageContainer .card {
+        position: absolute;
+        float: none;
+        top: -7.2em;
+        width: 16vw;
+        margin: 0;
+    }
+
+    /* Room for the poster, which no longer takes part in the layout. */
+    .layout-desktop .detailPagePrimaryContainer {
+        min-height: calc(24vw - 5em);
+    }
+
+    .layout-desktop .detailRibbon {
+        flex-wrap: wrap;
+        height: auto;
+    }
+
+    .layout-desktop .detailRibbon > * {
+        flex: 1 0 100%;
+    }
+
+    .layout-desktop .mainDetailButtons {
+        gap: 0.5em;
+        justify-content: flex-start;
+        margin: 0.4em 0 0;
+    }
+
+    [dir] .layout-desktop .detailRibbon,
+    [dir] .layout-desktop .detailPagePrimaryContent,
+    .layout-desktop [dir] .detailRibbon,
+    .layout-desktop[dir] .detailRibbon,
+    .layout-desktop[dir] .detailPagePrimaryContent {
+        padding-inline-start: 22vw;
+    }
+
+    .layout-desktop .detailLogo {
+        inset: auto;
+        top: calc(58vh - 7.2em - 17vh);
+        inset-inline-start: 22vw;
+        width: 30vw;
+        background-position: left bottom;
+    }
+
+    /* The logo already says the title; keep the heading for screen readers. */
+    .layout-desktop .detailLogo:not(.hide) ~ * .nameContainer > .itemName:only-child {
+        position: absolute;
+        clip-path: inset(50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .homeSectionsContainer .overflowPortraitCard,
+    .aechWide {
+        transition: none;
+    }
+}
