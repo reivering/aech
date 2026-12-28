@@ -5,7 +5,7 @@ A black, artwork-first theme that lives inside Jellyfin. Installing it makes it 
 ![Home screen with a Top 10 row and an open poster](docs/home.jpg)
 
 - Rest on a poster on the home screen and it opens into its wide artwork, with the facts and description below. Keyboard focus does the same.
-- Top 10 rows for movies and shows, ranked by the community ratings on your server.
+- Two Top 10 rows: the movies added to your server most recently, and its shows ranked by community rating.
 - Liquid glass on the menu, buttons, tabs, dialogs, fields and player bars. In Chrome, Edge and other Chromium browsers it bends what is behind it. Other browsers get frosted glass.
 - Its own logo in place of Jellyfin's, in the menu, on the loading screen and in the browser tab.
 - A login page with a face for each person, on a wall of your own posters or in a beam of light.

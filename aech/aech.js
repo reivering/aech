@@ -103,22 +103,21 @@
         if (active() && e.target.matches(':focus-visible')) aim(e.target.closest(POSTER), 120);
     });
 
-    /* Top 10 rows, ranked by this server's community ratings */
-    async function rank(section, type, label) {
+    /* Top 10 rows: the newest movies, and the shows this server rates highest */
+    async function rank(section, type, label, note, order) {
         const api = window.ApiClient;
         const { Items } = await api.getItems(api.getCurrentUserId(), {
             IncludeItemTypes: type,
             Recursive: true,
-            SortBy: 'CommunityRating,SortName',
             SortOrder: 'Descending,Ascending',
-            MinCommunityRating: 0.1,
+            ...order,
             ImageTypes: 'Primary',
             Limit: 10
         });
         if (Items.length < 3) return;
 
         const title = el('h2', 'sectionTitle sectionTitle-cards padded-left', `Top ${Items.length} ${label}`);
-        title.append(el('small', '', 'by rating'));
+        title.append(el('small', '', note));
         const row = el('div', 'scrollSlider aechRanks');
         row.append(...Items.map((item, i) => {
             const link = el('a', 'aechRank');
@@ -170,12 +169,15 @@
         for (const home of document.querySelectorAll('.homeSectionsContainer')) {
             if (home.querySelector('.aechTop')) continue;
             // Below Continue Watching and Next Up in Jellyfin's default order.
-            for (const [after, type, label] of [['.section1', 'Movie', 'Movies'], ['.section5', 'Series', 'Shows']]) {
+            for (const [after, ...row] of [
+                ['.section1', 'Movie', 'New Movies', 'by date added', { SortBy: 'DateCreated,SortName' }],
+                ['.section5', 'Series', 'Shows', 'by rating', { SortBy: 'CommunityRating,SortName', MinCommunityRating: 0.1 }]
+            ]) {
                 const above = home.querySelector(after);
                 if (!above) continue;
                 const section = el('div', 'verticalSection aechTop');
                 above.after(section);
-                rank(section, type, label).catch(err => console.warn('[Aech] could not load the Top 10 row', err));
+                rank(section, ...row).catch(err => console.warn('[Aech] could not load the Top 10 row', err));
             }
         }
     }
