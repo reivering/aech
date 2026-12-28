@@ -70,5 +70,6 @@ Paste any of these in **Dashboard > Branding > Custom CSS**:
 | `install.sh` | Copies the folder into the container and adds Aech to `config.json` and `index.html`. |
 | `SETUP.md` | Setup steps written for an AI assistant. |
 | `test.sh` | Checks the installer against the official image. |
+| `LICENSE` | MIT. The Archivo typeface keeps its own licence, linked above. |
 
 The pictures show made-up films. Photos are from [Lorem Picsum](https://picsum.photos).
